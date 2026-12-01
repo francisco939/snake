@@ -1,0 +1,474 @@
+{
+  "blender": "5.2.5 LTS",
+  "file": "D:\\code\\snake\\snake_game.blend",
+  "collections": [
+    "COL_Cameras",
+    "COL_Environment",
+    "COL_Lights",
+    "COL_Snake"
+  ],
+  "objects": {
+    "SM_Apple_Back": {
+      "verts": 1986,
+      "tris": 3968,
+      "materials": [
+        "MAT_Apple",
+        "MAT_AppleFlesh"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Back_Leaf": {
+      "verts": 250,
+      "tris": 496,
+      "materials": [
+        "MAT_AppleLeaf"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Back_Leaf2": {
+      "verts": 268,
+      "tris": 532,
+      "materials": [
+        "MAT_AppleLeaf"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Hero": {
+      "verts": 1986,
+      "tris": 3968,
+      "materials": [
+        "MAT_Apple",
+        "MAT_AppleFlesh"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Hero_Leaf": {
+      "verts": 250,
+      "tris": 496,
+      "materials": [
+        "MAT_AppleLeaf"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Hero_Leaf2": {
+      "verts": 268,
+      "tris": 532,
+      "materials": [
+        "MAT_AppleLeaf"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Small": {
+      "verts": 1986,
+      "tris": 3968,
+      "materials": [
+        "MAT_Apple",
+        "MAT_AppleFlesh"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Small_Leaf": {
+      "verts": 250,
+      "tris": 496,
+      "materials": [
+        "MAT_AppleLeaf"
+      ],
+      "modifiers": []
+    },
+    "SM_Apple_Small_Leaf2": {
+      "verts": 268,
+      "tris": 532,
+      "materials": [
+        "MAT_AppleLeaf"
+      ],
+      "modifiers": []
+    },
+    "SM_Backdrop": {
+      "verts": 609,
+      "tris": 1120,
+      "materials": [
+        "MAT_Backdrop"
+      ],
+      "modifiers": []
+    },
+    "SM_Board_Base": {
+      "verts": 296,
+      "tris": 588,
+      "materials": [
+        "MAT_BoardRim"
+      ],
+      "modifiers": []
+    },
+    "SM_Board_Frame": {
+      "verts": 832,
+      "tris": 1664,
+      "materials": [
+        "MAT_BoardRim"
+      ],
+      "modifiers": []
+    },
+    "SM_Board_Grid": {
+      "verts": 1008,
+      "tris": 1944,
+      "materials": [
+        "MAT_GridLines"
+      ],
+      "modifiers": []
+    },
+    "SM_Board_Top": {
+      "verts": 104,
+      "tris": 204,
+      "materials": [
+        "MAT_Board_Checker"
+      ],
+      "modifiers": []
+    },
+    "SM_Board_Underlay": {
+      "verts": 216,
+      "tris": 428,
+      "materials": [
+        "MAT_BoardUnder"
+      ],
+      "modifiers": []
+    },
+    "SM_Cheek_L": {
+      "verts": 422,
+      "tris": 840,
+      "materials": [
+        "MAT_SnakeHead"
+      ],
+      "modifiers": []
+    },
+    "SM_Cheek_R": {
+      "verts": 422,
+      "tris": 840,
+      "materials": [
+        "MAT_SnakeHead"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Center": {
+      "verts": 146,
+      "tris": 288,
+      "materials": [
+        "MAT_DaisyCenter"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_0": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_1": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_2": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_3": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_4": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_5": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_6": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_0_Petal_7": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Center": {
+      "verts": 146,
+      "tris": 288,
+      "materials": [
+        "MAT_DaisyCenter"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_0": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_1": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_2": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_3": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_4": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_5": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_6": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Daisy_1_Petal_7": {
+      "verts": 114,
+      "tris": 224,
+      "materials": [
+        "MAT_Daisy"
+      ],
+      "modifiers": []
+    },
+    "SM_Eye_L": {
+      "verts": 1298,
+      "tris": 2592,
+      "materials": [
+        "MAT_EyeSclera"
+      ],
+      "modifiers": []
+    },
+    "SM_Eye_R": {
+      "verts": 1298,
+      "tris": 2592,
+      "materials": [
+        "MAT_EyeSclera"
+      ],
+      "modifiers": []
+    },
+    "SM_EyeHighlight_L": {
+      "verts": 146,
+      "tris": 288,
+      "materials": [
+        "MAT_EyeHighlight"
+      ],
+      "modifiers": []
+    },
+    "SM_EyeHighlight_R": {
+      "verts": 146,
+      "tris": 288,
+      "materials": [
+        "MAT_EyeHighlight"
+      ],
+      "modifiers": []
+    },
+    "SM_EyeRim_L": {
+      "verts": 480,
+      "tris": 960,
+      "materials": [
+        "MAT_DorsalMarkings"
+      ],
+      "modifiers": []
+    },
+    "SM_EyeRim_R": {
+      "verts": 480,
+      "tris": 960,
+      "materials": [
+        "MAT_DorsalMarkings"
+      ],
+      "modifiers": []
+    },
+    "SM_Iris_L": {
+      "verts": 546,
+      "tris": 1088,
+      "materials": [
+        "MAT_Iris"
+      ],
+      "modifiers": []
+    },
+    "SM_Iris_R": {
+      "verts": 546,
+      "tris": 1088,
+      "materials": [
+        "MAT_Iris"
+      ],
+      "modifiers": []
+    },
+    "SM_Nostril_L": {
+      "verts": 146,
+      "tris": 288,
+      "materials": [
+        "MAT_Mouth"
+      ],
+      "modifiers": []
+    },
+    "SM_Nostril_R": {
+      "verts": 146,
+      "tris": 288,
+      "materials": [
+        "MAT_Mouth"
+      ],
+      "modifiers": []
+    },
+    "SM_Pupil_L": {
+      "verts": 422,
+      "tris": 840,
+      "materials": [
+        "MAT_Pupil"
+      ],
+      "modifiers": []
+    },
+    "SM_Pupil_R": {
+      "verts": 422,
+      "tris": 840,
+      "materials": [
+        "MAT_Pupil"
+      ],
+      "modifiers": []
+    },
+    "SM_SnakeBody": {
+      "verts": 43586,
+      "tris": 87168,
+      "materials": [
+        "MAT_SnakeSkin"
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ]
+    },
+    "SM_SnakeHead": {
+      "verts": 8066,
+      "tris": 16128,
+      "materials": [
+        "MAT_SnakeHead"
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ]
+    },
+    "SM_TongueTip_L": {
+      "verts": 86,
+      "tris": 168,
+      "materials": [
+        "MAT_Tongue"
+      ],
+      "modifiers": []
+    },
+    "SM_TongueTip_R": {
+      "verts": 86,
+      "tris": 168,
+      "materials": [
+        "MAT_Tongue"
+      ],
+      "modifiers": []
+    }
+  },
+  "totals": {
+    "mesh_objects": 51,
+    "vertices": 71437,
+    "triangles": 142520,
+    "materials": 21,
+    "images": 1
+  },
+  "body": {
+    "verts": 10882,
+    "polys": 10912,
+    "uv_layers": [
+      "UVMap"
+    ],
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "materials": [
+      "MAT_SnakeSkin"
+    ],
+    "parent": null,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "textures": {
+    "TEX_SnakeBody": {
+      "size": [
+        1024,
+        512
+      ],
+      "packed": true,
+      "colorspace": "Non-Color"
+    }
+  },
+  "images": {},
+  "files": {
+    "D:\\code\\snake\\snake_game.blend": 1010947,
+    "D:\\code\\snake\\snake_game.glb": 3797476,
+    "D:\\code\\snake\\renders\\hero.png": 2864225,
+    "D:\\code\\snake\\renders\\closeup.png": 2932295,
+    "D:\\code\\snake\\renders\\top.png": 3080985,
+    "D:\\code\\snake\\renders\\glb_preview.png": 515256,
+    "D:\\code\\snake\\textures\\snake_body.png": 80867,
+    "D:\\code\\snake\\textures\\board_checker.png": 17977
+  }
+}

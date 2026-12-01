@@ -1,0 +1,697 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 24.12.1.241127 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon 780M Graphics
+
+PASS data: 55 sentences (50+)
+PASS screen: menu shown
+PASS onboard: first launch guide shown
+PASS onboard: panel inside viewport
+SHOT 0_onboarding.png (390, 844)
+PASS onboard: guide dismissed
+PASS onboard: dismissed state saved
+PASS menu: 55 sentence cards
+PASS menu: default mode is practice
+PASS menu: start button inside viewport
+PASS menu: start button width
+SHOT 1_menu.png (390, 844)
+PASS screen: prep after start
+PASS prep: 4 chunk rows
+PASS prep: primary button inside viewport
+PASS prep: chunk rows within width
+SHOT 2_prep.png (390, 844)
+PASS screen: game after prep
+PASS game: starts with countdown
+PASS game: 4 food tokens
+PASS game: countdown can finish
+PASS game: food stickers/cakes do not overlap
+PASS game: stickers stay inside board
+SHOT 3_game.png (390, 844)
+PASS practice: wrong eat counts a mistake
+PASS practice: wrong eat does not cost a life
+PASS practice: wrong eat does not advance
+PASS game: 3 correct chunks eaten
+PASS game: score increases
+PASS game: one segment per chunk
+SHOT 4_game_mid.png (390, 844)
+PASS game: pause works
+SHOT 5_pause.png (390, 844)
+PASS game: resume works
+PASS screen: tree after finishing
+PASS tree: root + 4 chunk nodes
+SHOT 6_tree.png (390, 844)
+PASS challenge: 3 wrong eats empty lives
+PASS challenge: game over after lives gone
+SHOT 7_challenge_dead.png (390, 844)
+PASS game: wall collision ends the run
+SHOT 8_wall_dead.png (390, 844)
+SHOT 9_menu_after.png (390, 844)
+PASS data: metadata and role fields
+PASS data: chunks follow sentence order
+PASS data: attachments point to earlier chunks
+PASS data: levels sorted for difficulty curve
+PASS data: 5 themes
+SHOT 13_prep_hard.png (390, 844)
+PASS layout 1: game opens
+PASS layout 1: 4 token boxes
+PASS layout 1: sticker/cake sizes
+PASS layout 1: tokens inside board
+PASS layout 1: stickers do not overlap
+PASS layout 1: stickers clear other cakes
+PASS layout 1: tree 5 cards
+PASS layout 1: tree text inside cards
+PASS layout 1: mobile tree cards do not overlap
+PASS layout 1: mobile tree fits width
+PASS layout 2: game opens
+PASS layout 2: 4 token boxes
+PASS layout 2: sticker/cake sizes
+PASS layout 2: tokens inside board
+PASS layout 2: stickers do not overlap
+PASS layout 2: stickers clear other cakes
+PASS layout 2: tree 5 cards
+PASS layout 2: tree text inside cards
+PASS layout 2: mobile tree cards do not overlap
+PASS layout 2: mobile tree fits width
+PASS layout 3: game opens
+PASS layout 3: 4 token boxes
+PASS layout 3: sticker/cake sizes
+PASS layout 3: tokens inside board
+PASS layout 3: stickers do not overlap
+PASS layout 3: stickers clear other cakes
+PASS layout 3: tree 5 cards
+PASS layout 3: tree text inside cards
+PASS layout 3: mobile tree cards do not overlap
+PASS layout 3: mobile tree fits width
+PASS layout 4: game opens
+PASS layout 4: 4 token boxes
+PASS layout 4: sticker/cake sizes
+PASS layout 4: tokens inside board
+PASS layout 4: stickers do not overlap
+PASS layout 4: stickers clear other cakes
+PASS layout 4: tree 5 cards
+PASS layout 4: tree text inside cards
+PASS layout 4: mobile tree cards do not overlap
+PASS layout 4: mobile tree fits width
+PASS layout 5: game opens
+PASS layout 5: 5 token boxes
+PASS layout 5: sticker/cake sizes
+PASS layout 5: tokens inside board
+PASS layout 5: stickers do not overlap
+PASS layout 5: stickers clear other cakes
+PASS layout 5: tree 6 cards
+PASS layout 5: tree text inside cards
+PASS layout 5: mobile tree cards do not overlap
+PASS layout 5: mobile tree fits width
+PASS layout 6: game opens
+PASS layout 6: 5 token boxes
+PASS layout 6: sticker/cake sizes
+PASS layout 6: tokens inside board
+PASS layout 6: stickers do not overlap
+PASS layout 6: stickers clear other cakes
+PASS layout 6: tree 6 cards
+PASS layout 6: tree text inside cards
+PASS layout 6: mobile tree cards do not overlap
+PASS layout 6: mobile tree fits width
+PASS layout 7: game opens
+PASS layout 7: 5 token boxes
+PASS layout 7: sticker/cake sizes
+PASS layout 7: tokens inside board
+PASS layout 7: stickers do not overlap
+PASS layout 7: stickers clear other cakes
+PASS layout 7: tree 6 cards
+PASS layout 7: tree text inside cards
+PASS layout 7: mobile tree cards do not overlap
+PASS layout 7: mobile tree fits width
+PASS layout 8: game opens
+PASS layout 8: 5 token boxes
+PASS layout 8: sticker/cake sizes
+PASS layout 8: tokens inside board
+PASS layout 8: stickers do not overlap
+PASS layout 8: stickers clear other cakes
+PASS layout 8: tree 6 cards
+PASS layout 8: tree text inside cards
+PASS layout 8: mobile tree cards do not overlap
+PASS layout 8: mobile tree fits width
+PASS layout 9: game opens
+PASS layout 9: 5 token boxes
+PASS layout 9: sticker/cake sizes
+PASS layout 9: tokens inside board
+PASS layout 9: stickers do not overlap
+PASS layout 9: stickers clear other cakes
+PASS layout 9: tree 6 cards
+PASS layout 9: tree text inside cards
+PASS layout 9: mobile tree cards do not overlap
+PASS layout 9: mobile tree fits width
+PASS layout 10: game opens
+PASS layout 10: 5 token boxes
+PASS layout 10: sticker/cake sizes
+PASS layout 10: tokens inside board
+PASS layout 10: stickers do not overlap
+PASS layout 10: stickers clear other cakes
+PASS layout 10: tree 6 cards
+PASS layout 10: tree text inside cards
+PASS layout 10: mobile tree cards do not overlap
+PASS layout 10: mobile tree fits width
+PASS layout 11: game opens
+PASS layout 11: 5 token boxes
+PASS layout 11: sticker/cake sizes
+PASS layout 11: tokens inside board
+PASS layout 11: stickers do not overlap
+PASS layout 11: stickers clear other cakes
+PASS layout 11: tree 6 cards
+PASS layout 11: tree text inside cards
+PASS layout 11: mobile tree cards do not overlap
+PASS layout 11: mobile tree fits width
+PASS layout 12: game opens
+PASS layout 12: 5 token boxes
+PASS layout 12: sticker/cake sizes
+PASS layout 12: tokens inside board
+PASS layout 12: stickers do not overlap
+PASS layout 12: stickers clear other cakes
+PASS layout 12: tree 6 cards
+PASS layout 12: tree text inside cards
+PASS layout 12: mobile tree cards do not overlap
+PASS layout 12: mobile tree fits width
+PASS layout 13: game opens
+PASS layout 13: 5 token boxes
+PASS layout 13: sticker/cake sizes
+PASS layout 13: tokens inside board
+PASS layout 13: stickers do not overlap
+PASS layout 13: stickers clear other cakes
+PASS layout 13: tree 6 cards
+PASS layout 13: tree text inside cards
+PASS layout 13: mobile tree cards do not overlap
+PASS layout 13: mobile tree fits width
+PASS layout 14: game opens
+PASS layout 14: 5 token boxes
+PASS layout 14: sticker/cake sizes
+PASS layout 14: tokens inside board
+PASS layout 14: stickers do not overlap
+PASS layout 14: stickers clear other cakes
+PASS layout 14: tree 6 cards
+PASS layout 14: tree text inside cards
+PASS layout 14: mobile tree cards do not overlap
+PASS layout 14: mobile tree fits width
+PASS layout 15: game opens
+PASS layout 15: 5 token boxes
+PASS layout 15: sticker/cake sizes
+PASS layout 15: tokens inside board
+PASS layout 15: stickers do not overlap
+PASS layout 15: stickers clear other cakes
+PASS layout 15: tree 6 cards
+PASS layout 15: tree text inside cards
+PASS layout 15: mobile tree cards do not overlap
+PASS layout 15: mobile tree fits width
+PASS layout 16: game opens
+PASS layout 16: 5 token boxes
+PASS layout 16: sticker/cake sizes
+PASS layout 16: tokens inside board
+PASS layout 16: stickers do not overlap
+PASS layout 16: stickers clear other cakes
+PASS layout 16: tree 6 cards
+PASS layout 16: tree text inside cards
+PASS layout 16: mobile tree cards do not overlap
+PASS layout 16: mobile tree fits width
+PASS layout 17: game opens
+PASS layout 17: 5 token boxes
+PASS layout 17: sticker/cake sizes
+PASS layout 17: tokens inside board
+PASS layout 17: stickers do not overlap
+PASS layout 17: stickers clear other cakes
+PASS layout 17: tree 6 cards
+PASS layout 17: tree text inside cards
+PASS layout 17: mobile tree cards do not overlap
+PASS layout 17: mobile tree fits width
+PASS layout 18: game opens
+PASS layout 18: 5 token boxes
+PASS layout 18: sticker/cake sizes
+PASS layout 18: tokens inside board
+PASS layout 18: stickers do not overlap
+PASS layout 18: stickers clear other cakes
+PASS layout 18: tree 6 cards
+PASS layout 18: tree text inside cards
+PASS layout 18: mobile tree cards do not overlap
+PASS layout 18: mobile tree fits width
+PASS layout 19: game opens
+PASS layout 19: 5 token boxes
+PASS layout 19: sticker/cake sizes
+PASS layout 19: tokens inside board
+PASS layout 19: stickers do not overlap
+PASS layout 19: stickers clear other cakes
+PASS layout 19: tree 6 cards
+PASS layout 19: tree text inside cards
+PASS layout 19: mobile tree cards do not overlap
+PASS layout 19: mobile tree fits width
+PASS layout 20: game opens
+PASS layout 20: 5 token boxes
+PASS layout 20: sticker/cake sizes
+PASS layout 20: tokens inside board
+PASS layout 20: stickers do not overlap
+PASS layout 20: stickers clear other cakes
+PASS layout 20: tree 6 cards
+PASS layout 20: tree text inside cards
+PASS layout 20: mobile tree cards do not overlap
+PASS layout 20: mobile tree fits width
+PASS layout 21: game opens
+PASS layout 21: 4 token boxes
+PASS layout 21: sticker/cake sizes
+PASS layout 21: tokens inside board
+PASS layout 21: stickers do not overlap
+PASS layout 21: stickers clear other cakes
+PASS layout 21: tree 5 cards
+PASS layout 21: tree text inside cards
+PASS layout 21: mobile tree cards do not overlap
+PASS layout 21: mobile tree fits width
+PASS layout 22: game opens
+PASS layout 22: 4 token boxes
+PASS layout 22: sticker/cake sizes
+PASS layout 22: tokens inside board
+PASS layout 22: stickers do not overlap
+PASS layout 22: stickers clear other cakes
+PASS layout 22: tree 5 cards
+PASS layout 22: tree text inside cards
+PASS layout 22: mobile tree cards do not overlap
+PASS layout 22: mobile tree fits width
+PASS layout 23: game opens
+PASS layout 23: 4 token boxes
+PASS layout 23: sticker/cake sizes
+PASS layout 23: tokens inside board
+PASS layout 23: stickers do not overlap
+PASS layout 23: stickers clear other cakes
+PASS layout 23: tree 5 cards
+PASS layout 23: tree text inside cards
+PASS layout 23: mobile tree cards do not overlap
+PASS layout 23: mobile tree fits width
+PASS layout 24: game opens
+PASS layout 24: 4 token boxes
+PASS layout 24: sticker/cake sizes
+PASS layout 24: tokens inside board
+PASS layout 24: stickers do not overlap
+PASS layout 24: stickers clear other cakes
+PASS layout 24: tree 5 cards
+PASS layout 24: tree text inside cards
+PASS layout 24: mobile tree cards do not overlap
+PASS layout 24: mobile tree fits width
+PASS layout 25: game opens
+PASS layout 25: 4 token boxes
+PASS layout 25: sticker/cake sizes
+PASS layout 25: tokens inside board
+PASS layout 25: stickers do not overlap
+PASS layout 25: stickers clear other cakes
+PASS layout 25: tree 5 cards
+PASS layout 25: tree text inside cards
+PASS layout 25: mobile tree cards do not overlap
+PASS layout 25: mobile tree fits width
+PASS layout 26: game opens
+PASS layout 26: 5 token boxes
+PASS layout 26: sticker/cake sizes
+PASS layout 26: tokens inside board
+PASS layout 26: stickers do not overlap
+PASS layout 26: stickers clear other cakes
+PASS layout 26: tree 6 cards
+PASS layout 26: tree text inside cards
+PASS layout 26: mobile tree cards do not overlap
+PASS layout 26: mobile tree fits width
+PASS layout 27: game opens
+PASS layout 27: 5 token boxes
+PASS layout 27: sticker/cake sizes
+PASS layout 27: tokens inside board
+PASS layout 27: stickers do not overlap
+PASS layout 27: stickers clear other cakes
+PASS layout 27: tree 6 cards
+PASS layout 27: tree text inside cards
+PASS layout 27: mobile tree cards do not overlap
+PASS layout 27: mobile tree fits width
+PASS layout 28: game opens
+PASS layout 28: 5 token boxes
+PASS layout 28: sticker/cake sizes
+PASS layout 28: tokens inside board
+PASS layout 28: stickers do not overlap
+PASS layout 28: stickers clear other cakes
+PASS layout 28: tree 6 cards
+PASS layout 28: tree text inside cards
+PASS layout 28: mobile tree cards do not overlap
+PASS layout 28: mobile tree fits width
+PASS layout 29: game opens
+PASS layout 29: 5 token boxes
+PASS layout 29: sticker/cake sizes
+PASS layout 29: tokens inside board
+PASS layout 29: stickers do not overlap
+PASS layout 29: stickers clear other cakes
+PASS layout 29: tree 6 cards
+PASS layout 29: tree text inside cards
+PASS layout 29: mobile tree cards do not overlap
+PASS layout 29: mobile tree fits width
+PASS layout 30: game opens
+PASS layout 30: 5 token boxes
+PASS layout 30: sticker/cake sizes
+PASS layout 30: tokens inside board
+PASS layout 30: stickers do not overlap
+PASS layout 30: stickers clear other cakes
+PASS layout 30: tree 6 cards
+PASS layout 30: tree text inside cards
+PASS layout 30: mobile tree cards do not overlap
+PASS layout 30: mobile tree fits width
+PASS layout 31: game opens
+PASS layout 31: 5 token boxes
+PASS layout 31: sticker/cake sizes
+PASS layout 31: tokens inside board
+PASS layout 31: stickers do not overlap
+PASS layout 31: stickers clear other cakes
+PASS layout 31: tree 6 cards
+PASS layout 31: tree text inside cards
+PASS layout 31: mobile tree cards do not overlap
+PASS layout 31: mobile tree fits width
+PASS layout 32: game opens
+PASS layout 32: 5 token boxes
+PASS layout 32: sticker/cake sizes
+PASS layout 32: tokens inside board
+PASS layout 32: stickers do not overlap
+PASS layout 32: stickers clear other cakes
+PASS layout 32: tree 6 cards
+PASS layout 32: tree text inside cards
+PASS layout 32: mobile tree cards do not overlap
+PASS layout 32: mobile tree fits width
+PASS layout 33: game opens
+PASS layout 33: 5 token boxes
+PASS layout 33: sticker/cake sizes
+PASS layout 33: tokens inside board
+PASS layout 33: stickers do not overlap
+PASS layout 33: stickers clear other cakes
+PASS layout 33: tree 6 cards
+PASS layout 33: tree text inside cards
+PASS layout 33: mobile tree cards do not overlap
+PASS layout 33: mobile tree fits width
+PASS layout 34: game opens
+PASS layout 34: 5 token boxes
+PASS layout 34: sticker/cake sizes
+PASS layout 34: tokens inside board
+PASS layout 34: stickers do not overlap
+PASS layout 34: stickers clear other cakes
+PASS layout 34: tree 6 cards
+PASS layout 34: tree text inside cards
+PASS layout 34: mobile tree cards do not overlap
+PASS layout 34: mobile tree fits width
+PASS layout 35: game opens
+PASS layout 35: 5 token boxes
+PASS layout 35: sticker/cake sizes
+PASS layout 35: tokens inside board
+PASS layout 35: stickers do not overlap
+PASS layout 35: stickers clear other cakes
+PASS layout 35: tree 6 cards
+PASS layout 35: tree text inside cards
+PASS layout 35: mobile tree cards do not overlap
+PASS layout 35: mobile tree fits width
+PASS layout 36: game opens
+PASS layout 36: 5 token boxes
+PASS layout 36: sticker/cake sizes
+PASS layout 36: tokens inside board
+PASS layout 36: stickers do not overlap
+PASS layout 36: stickers clear other cakes
+PASS layout 36: tree 6 cards
+PASS layout 36: tree text inside cards
+PASS layout 36: mobile tree cards do not overlap
+PASS layout 36: mobile tree fits width
+PASS layout 37: game opens
+PASS layout 37: 5 token boxes
+PASS layout 37: sticker/cake sizes
+PASS layout 37: tokens inside board
+PASS layout 37: stickers do not overlap
+PASS layout 37: stickers clear other cakes
+PASS layout 37: tree 6 cards
+PASS layout 37: tree text inside cards
+PASS layout 37: mobile tree cards do not overlap
+PASS layout 37: mobile tree fits width
+PASS layout 38: game opens
+PASS layout 38: 5 token boxes
+PASS layout 38: sticker/cake sizes
+PASS layout 38: tokens inside board
+PASS layout 38: stickers do not overlap
+PASS layout 38: stickers clear other cakes
+PASS layout 38: tree 6 cards
+PASS layout 38: tree text inside cards
+PASS layout 38: mobile tree cards do not overlap
+PASS layout 38: mobile tree fits width
+PASS layout 39: game opens
+PASS layout 39: 5 token boxes
+PASS layout 39: sticker/cake sizes
+PASS layout 39: tokens inside board
+PASS layout 39: stickers do not overlap
+PASS layout 39: stickers clear other cakes
+PASS layout 39: tree 6 cards
+PASS layout 39: tree text inside cards
+PASS layout 39: mobile tree cards do not overlap
+PASS layout 39: mobile tree fits width
+PASS layout 40: game opens
+PASS layout 40: 5 token boxes
+PASS layout 40: sticker/cake sizes
+PASS layout 40: tokens inside board
+PASS layout 40: stickers do not overlap
+PASS layout 40: stickers clear other cakes
+PASS layout 40: tree 6 cards
+PASS layout 40: tree text inside cards
+PASS layout 40: mobile tree cards do not overlap
+PASS layout 40: mobile tree fits width
+PASS layout 41: game opens
+PASS layout 41: 5 token boxes
+PASS layout 41: sticker/cake sizes
+PASS layout 41: tokens inside board
+PASS layout 41: stickers do not overlap
+PASS layout 41: stickers clear other cakes
+PASS layout 41: tree 6 cards
+PASS layout 41: tree text inside cards
+PASS layout 41: mobile tree cards do not overlap
+PASS layout 41: mobile tree fits width
+PASS layout 42: game opens
+PASS layout 42: 5 token boxes
+PASS layout 42: sticker/cake sizes
+PASS layout 42: tokens inside board
+PASS layout 42: stickers do not overlap
+PASS layout 42: stickers clear other cakes
+PASS layout 42: tree 6 cards
+PASS layout 42: tree text inside cards
+PASS layout 42: mobile tree cards do not overlap
+PASS layout 42: mobile tree fits width
+PASS layout 43: game opens
+PASS layout 43: 5 token boxes
+PASS layout 43: sticker/cake sizes
+PASS layout 43: tokens inside board
+PASS layout 43: stickers do not overlap
+PASS layout 43: stickers clear other cakes
+PASS layout 43: tree 6 cards
+PASS layout 43: tree text inside cards
+PASS layout 43: mobile tree cards do not overlap
+PASS layout 43: mobile tree fits width
+PASS layout 44: game opens
+PASS layout 44: 6 token boxes
+PASS layout 44: sticker/cake sizes
+PASS layout 44: tokens inside board
+PASS layout 44: stickers do not overlap
+PASS layout 44: stickers clear other cakes
+PASS layout 44: tree 7 cards
+PASS layout 44: tree text inside cards
+PASS layout 44: mobile tree cards do not overlap
+PASS layout 44: mobile tree fits width
+PASS layout 45: game opens
+PASS layout 45: 6 token boxes
+PASS layout 45: sticker/cake sizes
+PASS layout 45: tokens inside board
+PASS layout 45: stickers do not overlap
+PASS layout 45: stickers clear other cakes
+PASS layout 45: tree 7 cards
+PASS layout 45: tree text inside cards
+PASS layout 45: mobile tree cards do not overlap
+PASS layout 45: mobile tree fits width
+PASS layout 46: game opens
+PASS layout 46: 5 token boxes
+PASS layout 46: sticker/cake sizes
+PASS layout 46: tokens inside board
+PASS layout 46: stickers do not overlap
+PASS layout 46: stickers clear other cakes
+PASS layout 46: tree 6 cards
+PASS layout 46: tree text inside cards
+PASS layout 46: mobile tree cards do not overlap
+PASS layout 46: mobile tree fits width
+PASS layout 47: game opens
+PASS layout 47: 5 token boxes
+PASS layout 47: sticker/cake sizes
+PASS layout 47: tokens inside board
+PASS layout 47: stickers do not overlap
+PASS layout 47: stickers clear other cakes
+PASS layout 47: tree 6 cards
+PASS layout 47: tree text inside cards
+PASS layout 47: mobile tree cards do not overlap
+PASS layout 47: mobile tree fits width
+PASS layout 48: game opens
+PASS layout 48: 5 token boxes
+PASS layout 48: sticker/cake sizes
+PASS layout 48: tokens inside board
+PASS layout 48: stickers do not overlap
+PASS layout 48: stickers clear other cakes
+PASS layout 48: tree 6 cards
+PASS layout 48: tree text inside cards
+PASS layout 48: mobile tree cards do not overlap
+PASS layout 48: mobile tree fits width
+PASS layout 49: game opens
+PASS layout 49: 5 token boxes
+PASS layout 49: sticker/cake sizes
+PASS layout 49: tokens inside board
+PASS layout 49: stickers do not overlap
+PASS layout 49: stickers clear other cakes
+PASS layout 49: tree 6 cards
+PASS layout 49: tree text inside cards
+PASS layout 49: mobile tree cards do not overlap
+PASS layout 49: mobile tree fits width
+PASS layout 50: game opens
+PASS layout 50: 5 token boxes
+PASS layout 50: sticker/cake sizes
+PASS layout 50: tokens inside board
+PASS layout 50: stickers do not overlap
+PASS layout 50: stickers clear other cakes
+PASS layout 50: tree 6 cards
+PASS layout 50: tree text inside cards
+PASS layout 50: mobile tree cards do not overlap
+PASS layout 50: mobile tree fits width
+PASS layout 51: game opens
+PASS layout 51: 6 token boxes
+PASS layout 51: sticker/cake sizes
+PASS layout 51: tokens inside board
+PASS layout 51: stickers do not overlap
+PASS layout 51: stickers clear other cakes
+PASS layout 51: tree 7 cards
+PASS layout 51: tree text inside cards
+PASS layout 51: mobile tree cards do not overlap
+PASS layout 51: mobile tree fits width
+PASS layout 52: game opens
+PASS layout 52: 6 token boxes
+PASS layout 52: sticker/cake sizes
+PASS layout 52: tokens inside board
+PASS layout 52: stickers do not overlap
+PASS layout 52: stickers clear other cakes
+PASS layout 52: tree 7 cards
+PASS layout 52: tree text inside cards
+PASS layout 52: mobile tree cards do not overlap
+PASS layout 52: mobile tree fits width
+PASS layout 53: game opens
+PASS layout 53: 6 token boxes
+PASS layout 53: sticker/cake sizes
+PASS layout 53: tokens inside board
+PASS layout 53: stickers do not overlap
+PASS layout 53: stickers clear other cakes
+PASS layout 53: tree 7 cards
+PASS layout 53: tree text inside cards
+PASS layout 53: mobile tree cards do not overlap
+PASS layout 53: mobile tree fits width
+PASS layout 54: game opens
+PASS layout 54: 6 token boxes
+PASS layout 54: sticker/cake sizes
+PASS layout 54: tokens inside board
+PASS layout 54: stickers do not overlap
+PASS layout 54: stickers clear other cakes
+PASS layout 54: tree 7 cards
+PASS layout 54: tree text inside cards
+PASS layout 54: mobile tree cards do not overlap
+PASS layout 54: mobile tree fits width
+PASS layout 55: game opens
+PASS layout 55: 6 token boxes
+PASS layout 55: sticker/cake sizes
+PASS layout 55: tokens inside board
+PASS layout 55: stickers do not overlap
+PASS layout 55: stickers clear other cakes
+PASS layout 55: tree 7 cards
+PASS layout 55: tree text inside cards
+PASS layout 55: mobile tree cards do not overlap
+PASS layout 55: mobile tree fits width
+SHOT 14_tree_last.png (390, 844)
+PASS input: reverse direction ignored
+PASS input: same direction ignored
+PASS input: perpendicular direction queued
+PASS input: reverse of queued direction ignored
+PASS input: second turn queued
+PASS input: turn queue capped at 2
+PASS combo: 3 consecutive eats
+PASS score: combo bonus stacking
+PASS speed: interval decreases after eating
+PASS snake: body grows one segment per chunk
+PASS pause: timer frozen while paused
+PASS pause: resume returns to playing
+PASS rules: self collision ends the run
+PASS challenge: one mistake costs exactly 1 life
+PASS challenge: correct eat keeps lives
+PASS challenge: lives empty ends the run
+PASS stars: 0 mistakes gives 3 in recall
+PASS stars: full run score/combo
+PASS stars: 1 mistake gives 2
+PASS stars: 2 mistakes gives 1
+PASS stars: 3 mistakes floors at 1
+PASS stars: guided caps at 2
+PASS settings: test defaults
+PASS settings: menu entry exists
+PASS settings: panel opens
+PASS settings: panel inside viewport
+PASS settings: 11 option buttons
+SHOT 10_settings.png (390, 844)
+PASS settings: volume off stored
+PASS settings: hint mode stored
+PASS settings: active option highlighted
+PASS settings: panel closes
+PASS settings: mute applied to game audio
+PASS settings: mute maps to silent db
+PASS settings: fast speed shortens step
+PASS settings: slow speed lengthens step
+PASS settings: reduce motion stored
+PASS settings: values survive reload
+PASS settings: reduce motion removes shake
+PASS settings: low volume is quieter
+SHOT 18_help.png (390, 844)
+PASS hints: guided has no hint button
+PASS hints: guided shows next
+PASS hints: guided next text visible
+PASS hints: recall exposes hint button
+PASS hints: recall hides next by default
+PASS hints: recall masks next text
+SHOT 16_hint_recall.png (390, 844)
+PASS hints: hint reveals next
+SHOT 19_hint_reveal.png (390, 844)
+PASS hints: hint expires
+PASS hints: using hint costs a star
+PASS hints: blind exposes hint button
+PASS hints: blind hides Chinese
+SHOT 17_hint_blind.png (390, 844)
+PASS difficulty: last level is faster than first
+PASS difficulty: challenge adds extra speed
+PASS difficulty: round starts at base speed
+PASS difficulty: later levels beat base step
+PASS progress: first result stored
+PASS progress: worse result ignored
+PASS progress: better stars stored
+PASS progress: best stars and score merged
+PASS progress: lost run not stored
+PASS progress: stars survive reload
+PASS progress: score survives reload
+PASS progress: menu shows stored stars
+SHOT 9_menu_progress.png (390, 844)
+PASS drill: wrong chunks recorded
+PASS drill: tree shows replay button
+PASS drill: mini round starts
+PASS drill: only wrong chunks appear
+PASS drill: survives layout reflow
+PASS drill: mistakes cost no life
+PASS drill: completion overlay
+SHOT 11_drill_done.png (390, 844)
+PASS drill: returns to syntax tree
+SHOT 12_tree_drill.png (390, 844)
+PASS drill: hidden when no mistakes
+PASS resize: viewport follows window
+PASS resize: game screen rebuilt
+PASS resize: game progress preserved
+PASS resize: speed preserved
+PASS resize: layout mode matches viewport
+PASS resize: playing state restored
+PASS resize: stickers clean after reflow
+PASS resize: stickers clear cakes after reflow
+PASS resize: tokens inside new board
+PASS resize: board inside viewport
+PASS resize: snake body valid
+PASS resize: progress kept after restore
+PASS resize: menu fits after restore
+RESULT checks=672 failures=0 size=390x844
+TEST PASS 390x844

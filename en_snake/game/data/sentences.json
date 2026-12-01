@@ -1,0 +1,827 @@
+{
+  "sentences": [
+    {
+      "ls": "The little girl in the red coat is waiting for her mother at the school gate.",
+      "zh": "穿红外套的小女孩正在校门口等妈妈。",
+      "tag": "介词定语 · 状语 · 基础",
+      "level": 1,
+      "theme": "校园",
+      "backbone": "The little girl is waiting for her mother.",
+      "chunks": [
+        { "en": "The little girl", "zh": "小女孩", "role": "主", "attach": -1 },
+        { "en": "in the red coat", "zh": "穿红外套的", "role": "定", "attach": 0 },
+        { "en": "is waiting for", "zh": "正在等", "role": "谓", "attach": -1 },
+        { "en": "her mother", "zh": "她妈妈", "role": "宾", "attach": -1 },
+        { "en": "at the school gate", "zh": "在校门口", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "My brother goes to the library after school every day.",
+      "zh": "我哥哥每天放学后都去图书馆。",
+      "tag": "时间状语 · 基础",
+      "level": 1,
+      "theme": "生活",
+      "backbone": "My brother goes to the library.",
+      "chunks": [
+        { "en": "My brother", "zh": "我哥哥", "role": "主", "attach": -1 },
+        { "en": "goes to", "zh": "去", "role": "谓", "attach": -1 },
+        { "en": "the library", "zh": "图书馆", "role": "宾", "attach": -1 },
+        { "en": "after school", "zh": "放学后", "role": "状", "attach": 1 },
+        { "en": "every day", "zh": "每天", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The tall trees along the river lose their leaves in autumn.",
+      "zh": "河边的树在秋天落叶。",
+      "tag": "介词定语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "自然",
+      "backbone": "The tall trees lose their leaves.",
+      "chunks": [
+        { "en": "The tall trees", "zh": "高大的树", "role": "主", "attach": -1 },
+        { "en": "along the river", "zh": "河边的", "role": "定", "attach": 0 },
+        { "en": "lose", "zh": "失去", "role": "谓", "attach": -1 },
+        { "en": "their leaves", "zh": "它们的叶子", "role": "宾", "attach": -1 },
+        { "en": "in autumn", "zh": "在秋天", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "My new phone can take clear photos at night with a simple tap.",
+      "zh": "我的新手机在夜间轻轻一点就能拍出清晰照片。",
+      "tag": "方式状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "科技",
+      "backbone": "My new phone can take clear photos.",
+      "chunks": [
+        { "en": "My new phone", "zh": "我的新手机", "role": "主", "attach": -1 },
+        { "en": "can take", "zh": "能拍", "role": "谓", "attach": -1 },
+        { "en": "clear photos", "zh": "清晰照片", "role": "宾", "attach": -1 },
+        { "en": "at night", "zh": "在夜间", "role": "状", "attach": 1 },
+        { "en": "with a simple tap", "zh": "轻轻一点", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "Many volunteers help the old people in our neighborhood every Sunday.",
+      "zh": "许多志愿者每周日都会帮助社区里的老人。",
+      "tag": "介词定语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "社会",
+      "backbone": "Many volunteers help the old people.",
+      "chunks": [
+        { "en": "Many volunteers", "zh": "许多志愿者", "role": "主", "attach": -1 },
+        { "en": "help", "zh": "帮助", "role": "谓", "attach": -1 },
+        { "en": "the old people", "zh": "老人们", "role": "宾", "attach": -1 },
+        { "en": "in our neighborhood", "zh": "我们社区的", "role": "定", "attach": 2 },
+        { "en": "every Sunday", "zh": "每个周日", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "Our English teacher explains new words with funny stories in every class.",
+      "zh": "我们的英语老师在每节课上用有趣的故事讲解新单词。",
+      "tag": "方式状语 · 地点状语 · 基础",
+      "level": 1,
+      "theme": "校园",
+      "backbone": "Our English teacher explains new words.",
+      "chunks": [
+        { "en": "Our English teacher", "zh": "我们的英语老师", "role": "主", "attach": -1 },
+        { "en": "explains", "zh": "讲解", "role": "谓", "attach": -1 },
+        { "en": "new words", "zh": "新单词", "role": "宾", "attach": -1 },
+        { "en": "with funny stories", "zh": "用有趣的故事", "role": "状", "attach": 1 },
+        { "en": "in every class", "zh": "在每节课上", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The small bakery near my home sells fresh bread every morning.",
+      "zh": "我家附近的小面包店每天早上卖新鲜面包。",
+      "tag": "介词定语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "生活",
+      "backbone": "The small bakery sells fresh bread.",
+      "chunks": [
+        { "en": "The small bakery", "zh": "小面包店", "role": "主", "attach": -1 },
+        { "en": "near my home", "zh": "我家附近的", "role": "定", "attach": 0 },
+        { "en": "sells", "zh": "卖", "role": "谓", "attach": -1 },
+        { "en": "fresh bread", "zh": "新鲜面包", "role": "宾", "attach": -1 },
+        { "en": "every morning", "zh": "每天早上", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "On Saturday, heavy rain stopped the football game after twenty minutes.",
+      "zh": "周六，大雨在二十分钟后让足球比赛停了下来。",
+      "tag": "时间状语 · 基础",
+      "level": 1,
+      "theme": "自然",
+      "backbone": "Heavy rain stopped the football game.",
+      "chunks": [
+        { "en": "On Saturday", "zh": "在周六", "role": "状", "attach": -1 },
+        { "en": "heavy rain", "zh": "大雨", "role": "主", "attach": -1 },
+        { "en": "stopped", "zh": "使停下", "role": "谓", "attach": -1 },
+        { "en": "the football game", "zh": "足球比赛", "role": "宾", "attach": -1 },
+        { "en": "after twenty minutes", "zh": "二十分钟后", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The new app helps students with their homework every evening.",
+      "zh": "这款新应用每天晚上帮助学生们做作业。",
+      "tag": "方式状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "科技",
+      "backbone": "The new app helps students.",
+      "chunks": [
+        { "en": "The new app", "zh": "新应用", "role": "主", "attach": -1 },
+        { "en": "helps", "zh": "帮助", "role": "谓", "attach": -1 },
+        { "en": "students", "zh": "学生们", "role": "宾", "attach": -1 },
+        { "en": "with their homework", "zh": "做作业", "role": "状", "attach": 1 },
+        { "en": "every evening", "zh": "每天晚上", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "Our class visited the science museum last Friday.",
+      "zh": "我们班上周五参观了科学博物馆。",
+      "tag": "时间状语 · 基础",
+      "level": 1,
+      "theme": "校园",
+      "backbone": "Our class visited the science museum.",
+      "chunks": [
+        { "en": "Our class", "zh": "我们班", "role": "主", "attach": -1 },
+        { "en": "visited", "zh": "参观了", "role": "谓", "attach": -1 },
+        { "en": "the science museum", "zh": "科学博物馆", "role": "宾", "attach": -1 },
+        { "en": "last Friday", "zh": "上周五", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "My grandmother makes delicious dumplings for the whole family on weekends.",
+      "zh": "我奶奶周末会给全家人做好吃的饺子。",
+      "tag": "目的状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "生活",
+      "backbone": "My grandmother makes delicious dumplings.",
+      "chunks": [
+        { "en": "My grandmother", "zh": "我奶奶", "role": "主", "attach": -1 },
+        { "en": "makes", "zh": "做", "role": "谓", "attach": -1 },
+        { "en": "delicious dumplings", "zh": "好吃的饺子", "role": "宾", "attach": -1 },
+        { "en": "for the whole family", "zh": "给全家人", "role": "状", "attach": 1 },
+        { "en": "on weekends", "zh": "周末", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "A small bird built its nest under our window last spring.",
+      "zh": "去年春天一只小鸟在我们窗下筑了巢。",
+      "tag": "介词定语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "自然",
+      "backbone": "A small bird built its nest.",
+      "chunks": [
+        { "en": "A small bird", "zh": "一只小鸟", "role": "主", "attach": -1 },
+        { "en": "built", "zh": "筑", "role": "谓", "attach": -1 },
+        { "en": "its nest", "zh": "它的巢", "role": "宾", "attach": -1 },
+        { "en": "under our window", "zh": "我们窗下的", "role": "定", "attach": 2 },
+        { "en": "last spring", "zh": "去年春天", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The city library opens its doors to everyone on weekends.",
+      "zh": "市图书馆周末向所有人开放。",
+      "tag": "对象状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "社会",
+      "backbone": "The city library opens its doors.",
+      "chunks": [
+        { "en": "The city library", "zh": "市图书馆", "role": "主", "attach": -1 },
+        { "en": "opens", "zh": "打开", "role": "谓", "attach": -1 },
+        { "en": "its doors", "zh": "它的大门", "role": "宾", "attach": -1 },
+        { "en": "to everyone", "zh": "向所有人", "role": "状", "attach": 1 },
+        { "en": "on weekends", "zh": "周末", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The students cleaned the classroom before the new term began.",
+      "zh": "学生们在新学期开始前打扫了教室。",
+      "tag": "时间从句 · 基础",
+      "level": 1,
+      "theme": "校园",
+      "backbone": "The students cleaned the classroom.",
+      "chunks": [
+        { "en": "The students", "zh": "学生们", "role": "主", "attach": -1 },
+        { "en": "cleaned", "zh": "打扫了", "role": "谓", "attach": -1 },
+        { "en": "the classroom", "zh": "教室", "role": "宾", "attach": -1 },
+        { "en": "before the new term began", "zh": "在新学期开始前", "role": "从句", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "This robot can clean the floor without any noise.",
+      "zh": "这个机器人能安静地打扫地板。",
+      "tag": "方式状语 · 基础",
+      "level": 1,
+      "theme": "科技",
+      "backbone": "This robot can clean the floor.",
+      "chunks": [
+        { "en": "This robot", "zh": "这个机器人", "role": "主", "attach": -1 },
+        { "en": "can clean", "zh": "能打扫", "role": "谓", "attach": -1 },
+        { "en": "the floor", "zh": "地板", "role": "宾", "attach": -1 },
+        { "en": "without any noise", "zh": "没有任何噪音", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "We watched a funny movie at the cinema last night.",
+      "zh": "我们昨晚在电影院看了一部搞笑电影。",
+      "tag": "地点状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "生活",
+      "backbone": "We watched a funny movie.",
+      "chunks": [
+        { "en": "We", "zh": "我们", "role": "主", "attach": -1 },
+        { "en": "watched", "zh": "看了", "role": "谓", "attach": -1 },
+        { "en": "a funny movie", "zh": "一部搞笑电影", "role": "宾", "attach": -1 },
+        { "en": "at the cinema", "zh": "在电影院", "role": "状", "attach": 1 },
+        { "en": "last night", "zh": "昨晚", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The children planted young trees on the hill in March.",
+      "zh": "孩子们三月份在山上种了小树。",
+      "tag": "地点状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "自然",
+      "backbone": "The children planted young trees.",
+      "chunks": [
+        { "en": "The children", "zh": "孩子们", "role": "主", "attach": -1 },
+        { "en": "planted", "zh": "种下", "role": "谓", "attach": -1 },
+        { "en": "young trees", "zh": "小树", "role": "宾", "attach": -1 },
+        { "en": "on the hill", "zh": "在山上", "role": "状", "attach": 1 },
+        { "en": "in March", "zh": "在三月份", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "A kind driver took the lost child to the police station.",
+      "zh": "一位好心的司机把走失的孩子送到了警察局。",
+      "tag": "方向状语 · 基础",
+      "level": 1,
+      "theme": "社会",
+      "backbone": "A kind driver took the lost child.",
+      "chunks": [
+        { "en": "A kind driver", "zh": "一位好心的司机", "role": "主", "attach": -1 },
+        { "en": "took", "zh": "带", "role": "谓", "attach": -1 },
+        { "en": "the lost child", "zh": "走失的孩子", "role": "宾", "attach": -1 },
+        { "en": "to the police station", "zh": "去警察局", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "Our school holds a sports meeting on the playground every October.",
+      "zh": "我们学校每年十月在操场上举行运动会。",
+      "tag": "地点状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "校园",
+      "backbone": "Our school holds a sports meeting.",
+      "chunks": [
+        { "en": "Our school", "zh": "我们学校", "role": "主", "attach": -1 },
+        { "en": "holds", "zh": "举行", "role": "谓", "attach": -1 },
+        { "en": "a sports meeting", "zh": "运动会", "role": "宾", "attach": -1 },
+        { "en": "on the playground", "zh": "在操场上", "role": "状", "attach": 1 },
+        { "en": "every October", "zh": "每年十月", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "My father reads the newspaper with a cup of tea after dinner.",
+      "zh": "我爸爸晚饭后一边喝茶一边看报纸。",
+      "tag": "伴随状语 · 时间状语 · 基础",
+      "level": 1,
+      "theme": "生活",
+      "backbone": "My father reads the newspaper.",
+      "chunks": [
+        { "en": "My father", "zh": "我爸爸", "role": "主", "attach": -1 },
+        { "en": "reads", "zh": "读", "role": "谓", "attach": -1 },
+        { "en": "the newspaper", "zh": "报纸", "role": "宾", "attach": -1 },
+        { "en": "with a cup of tea", "zh": "配着一杯茶", "role": "状", "attach": 1 },
+        { "en": "after dinner", "zh": "晚饭后", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The teacher told us that the exam would be moved to next Monday.",
+      "zh": "老师告诉我们考试将推迟到下周一。",
+      "tag": "宾语从句 · 进阶",
+      "level": 2,
+      "theme": "校园",
+      "backbone": "The teacher told us.",
+      "chunks": [
+        { "en": "The teacher", "zh": "老师", "role": "主", "attach": -1 },
+        { "en": "told", "zh": "告诉", "role": "谓", "attach": -1 },
+        { "en": "us", "zh": "我们", "role": "宾", "attach": -1 },
+        { "en": "that the exam would be moved", "zh": "考试将被推迟", "role": "从句", "attach": 1 },
+        { "en": "to next Monday", "zh": "到下周一", "role": "状", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "If you leave now, you can catch the last bus before midnight.",
+      "zh": "如果你现在出发，就能在午夜前赶上末班车。",
+      "tag": "条件从句 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "生活",
+      "backbone": "You can catch the last bus.",
+      "chunks": [
+        { "en": "If you leave now", "zh": "如果你现在出发", "role": "从句", "attach": -1 },
+        { "en": "you", "zh": "你", "role": "主", "attach": -1 },
+        { "en": "can catch", "zh": "能赶上", "role": "谓", "attach": -1 },
+        { "en": "the last bus", "zh": "末班车", "role": "宾", "attach": -1 },
+        { "en": "before midnight", "zh": "在午夜前", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The river that runs through our town provides water for many farms.",
+      "zh": "流经我们小镇的那条河为许多农场提供水源。",
+      "tag": "定语从句 · 进阶",
+      "level": 2,
+      "theme": "自然",
+      "backbone": "The river provides water.",
+      "chunks": [
+        { "en": "The river", "zh": "那条河", "role": "主", "attach": -1 },
+        { "en": "that runs through our town", "zh": "流经我们小镇的", "role": "定", "attach": 0 },
+        { "en": "provides", "zh": "提供", "role": "谓", "attach": -1 },
+        { "en": "water", "zh": "水", "role": "宾", "attach": -1 },
+        { "en": "for many farms", "zh": "给许多农场", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Scientists believe that robots will do most of the housework in the future.",
+      "zh": "科学家认为未来机器人将承担大部分家务。",
+      "tag": "宾语从句 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "科技",
+      "backbone": "Scientists believe that.",
+      "chunks": [
+        { "en": "Scientists", "zh": "科学家们", "role": "主", "attach": -1 },
+        { "en": "believe", "zh": "相信", "role": "谓", "attach": -1 },
+        { "en": "that robots will do most of the housework", "zh": "机器人将承担大部分家务", "role": "从句", "attach": 1 },
+        { "en": "in the future", "zh": "在未来", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The new rule says that visitors must wear a mask inside the museum.",
+      "zh": "新规定要求参观者在博物馆内佩戴口罩。",
+      "tag": "宾语从句 · 地点状语 · 进阶",
+      "level": 2,
+      "theme": "社会",
+      "backbone": "The new rule says that.",
+      "chunks": [
+        { "en": "The new rule", "zh": "新规定", "role": "主", "attach": -1 },
+        { "en": "says", "zh": "规定", "role": "谓", "attach": -1 },
+        { "en": "that visitors must wear a mask", "zh": "参观者必须佩戴口罩", "role": "从句", "attach": 1 },
+        { "en": "inside the museum", "zh": "在博物馆内", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The boy who won the speech contest is my best friend.",
+      "zh": "赢得演讲比赛的男孩是我最好的朋友。",
+      "tag": "定语从句 · 进阶",
+      "level": 2,
+      "theme": "校园",
+      "backbone": "The boy is my best friend.",
+      "chunks": [
+        { "en": "The boy", "zh": "那个男孩", "role": "主", "attach": -1 },
+        { "en": "who won the speech contest", "zh": "赢得演讲比赛的", "role": "定", "attach": 0 },
+        { "en": "is", "zh": "是", "role": "谓", "attach": -1 },
+        { "en": "my best friend", "zh": "我最好的朋友", "role": "宾", "attach": -1 }
+      ]
+    },
+    {
+      "ls": "When the rain stopped, we went out to look for the rainbow with our cameras.",
+      "zh": "雨停后，我们带着相机出去找彩虹。",
+      "tag": "时间从句 · 目的状语 · 进阶",
+      "level": 2,
+      "theme": "生活",
+      "backbone": "We went out.",
+      "chunks": [
+        { "en": "When the rain stopped", "zh": "雨停后", "role": "从句", "attach": -1 },
+        { "en": "we", "zh": "我们", "role": "主", "attach": -1 },
+        { "en": "went out", "zh": "出去", "role": "谓", "attach": -1 },
+        { "en": "to look for the rainbow", "zh": "去找彩虹", "role": "状", "attach": 2 },
+        { "en": "with our cameras", "zh": "带着相机", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Although the sun was hot, the farmers kept working in the field.",
+      "zh": "虽然太阳很毒，农民们仍在地里干活。",
+      "tag": "让步从句 · 地点状语 · 进阶",
+      "level": 2,
+      "theme": "自然",
+      "backbone": "The farmers kept working.",
+      "chunks": [
+        { "en": "Although the sun was hot", "zh": "虽然太阳很毒", "role": "从句", "attach": -1 },
+        { "en": "the farmers", "zh": "农民们", "role": "主", "attach": -1 },
+        { "en": "kept working", "zh": "一直在干活", "role": "谓", "attach": -1 },
+        { "en": "in the field", "zh": "在地里", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The company has developed a car that can drive without a person in only two years.",
+      "zh": "这家公司仅用两年就研发出了一辆能无人驾驶的汽车。",
+      "tag": "定语从句 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "科技",
+      "backbone": "The company has developed a car.",
+      "chunks": [
+        { "en": "The company", "zh": "这家公司", "role": "主", "attach": -1 },
+        { "en": "has developed", "zh": "研发出了", "role": "谓", "attach": -1 },
+        { "en": "a car", "zh": "一辆汽车", "role": "宾", "attach": -1 },
+        { "en": "that can drive without a person", "zh": "能无人驾驶的", "role": "定", "attach": 2 },
+        { "en": "in only two years", "zh": "仅用两年", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "People in the small town remember the doctor who saved many lives even today.",
+      "zh": "小镇上的人们至今仍记得那位救过许多人的医生。",
+      "tag": "定语从句 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "社会",
+      "backbone": "People remember the doctor.",
+      "chunks": [
+        { "en": "People", "zh": "人们", "role": "主", "attach": -1 },
+        { "en": "in the small town", "zh": "小镇上的", "role": "定", "attach": 0 },
+        { "en": "remember", "zh": "记得", "role": "谓", "attach": -1 },
+        { "en": "the doctor", "zh": "那位医生", "role": "宾", "attach": -1 },
+        { "en": "who saved many lives", "zh": "救过许多人的", "role": "定", "attach": 3 },
+        { "en": "even today", "zh": "至今", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Because the library was closed, we studied in a quiet cafe near the school.",
+      "zh": "因为图书馆关门了，我们在学校附近一家安静的咖啡馆学习。",
+      "tag": "原因从句 · 地点状语 · 进阶",
+      "level": 2,
+      "theme": "校园",
+      "backbone": "We studied.",
+      "chunks": [
+        { "en": "Because the library was closed", "zh": "因为图书馆关门了", "role": "从句", "attach": -1 },
+        { "en": "we", "zh": "我们", "role": "主", "attach": -1 },
+        { "en": "studied", "zh": "学习", "role": "谓", "attach": -1 },
+        { "en": "in a quiet cafe", "zh": "在一家安静的咖啡馆", "role": "状", "attach": 2 },
+        { "en": "near the school", "zh": "学校附近的", "role": "定", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "The gift that my sister gave me last year is still on my desk.",
+      "zh": "姐姐去年送我的礼物仍然放在我桌上。",
+      "tag": "定语从句 · 进阶",
+      "level": 2,
+      "theme": "生活",
+      "backbone": "The gift is on my desk.",
+      "chunks": [
+        { "en": "The gift", "zh": "那份礼物", "role": "主", "attach": -1 },
+        { "en": "that my sister gave me last year", "zh": "姐姐去年送我的", "role": "定", "attach": 0 },
+        { "en": "is", "zh": "是", "role": "谓", "attach": -1 },
+        { "en": "still", "zh": "仍然", "role": "状", "attach": 2 },
+        { "en": "on my desk", "zh": "在我桌上", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "As soon as spring comes, the garden becomes a sea of flowers behind our house.",
+      "zh": "春天一到，屋后的花园就变成一片花海。",
+      "tag": "时间从句 · 介词定语 · 进阶",
+      "level": 2,
+      "theme": "自然",
+      "backbone": "The garden becomes a sea of flowers.",
+      "chunks": [
+        { "en": "As soon as spring comes", "zh": "春天一到", "role": "从句", "attach": -1 },
+        { "en": "the garden", "zh": "花园", "role": "主", "attach": -1 },
+        { "en": "becomes", "zh": "变成", "role": "谓", "attach": -1 },
+        { "en": "a sea of flowers", "zh": "一片花海", "role": "宾", "attach": -1 },
+        { "en": "behind our house", "zh": "我们屋后的", "role": "定", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "The website allows users to share photos with friends in a safe way.",
+      "zh": "这个网站允许用户以安全的方式与朋友分享照片。",
+      "tag": "不定式补语 · 方式状语 · 进阶",
+      "level": 2,
+      "theme": "科技",
+      "backbone": "The website allows users.",
+      "chunks": [
+        { "en": "The website", "zh": "这个网站", "role": "主", "attach": -1 },
+        { "en": "allows", "zh": "允许", "role": "谓", "attach": -1 },
+        { "en": "users", "zh": "用户", "role": "宾", "attach": -1 },
+        { "en": "to share photos", "zh": "分享照片", "role": "从句", "attach": 2 },
+        { "en": "with friends", "zh": "和朋友", "role": "状", "attach": 3 },
+        { "en": "in a safe way", "zh": "以安全的方式", "role": "状", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "The volunteers who helped at the station received warm thanks from travelers.",
+      "zh": "在车站帮忙的志愿者收到了旅客们的热情感谢。",
+      "tag": "定语从句 · 来源状语 · 进阶",
+      "level": 2,
+      "theme": "社会",
+      "backbone": "The volunteers received warm thanks.",
+      "chunks": [
+        { "en": "The volunteers", "zh": "志愿者们", "role": "主", "attach": -1 },
+        { "en": "who helped at the station", "zh": "在车站帮忙的", "role": "定", "attach": 0 },
+        { "en": "received", "zh": "收到了", "role": "谓", "attach": -1 },
+        { "en": "warm thanks", "zh": "热情的感谢", "role": "宾", "attach": -1 },
+        { "en": "from travelers", "zh": "来自旅客", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Our teacher asked us to prepare a short talk about our favorite book.",
+      "zh": "老师让我们准备一个关于最喜欢的书的简短发言。",
+      "tag": "不定式补语 · 介词定语 · 进阶",
+      "level": 2,
+      "theme": "校园",
+      "backbone": "Our teacher asked us.",
+      "chunks": [
+        { "en": "Our teacher", "zh": "老师", "role": "主", "attach": -1 },
+        { "en": "asked", "zh": "让", "role": "谓", "attach": -1 },
+        { "en": "us", "zh": "我们", "role": "宾", "attach": -1 },
+        { "en": "to prepare a short talk", "zh": "准备一个简短发言", "role": "从句", "attach": 2 },
+        { "en": "about our favorite book", "zh": "关于最喜欢的书", "role": "定", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "Before the guests arrived, my mother had already cooked six dishes for dinner.",
+      "zh": "客人们到达之前，我妈妈已经做好了六道菜。",
+      "tag": "时间从句 · 目的状语 · 进阶",
+      "level": 2,
+      "theme": "生活",
+      "backbone": "My mother had already cooked six dishes.",
+      "chunks": [
+        { "en": "Before the guests arrived", "zh": "在客人们到达之前", "role": "从句", "attach": -1 },
+        { "en": "my mother", "zh": "我妈妈", "role": "主", "attach": -1 },
+        { "en": "had already cooked", "zh": "已经做好了", "role": "谓", "attach": -1 },
+        { "en": "six dishes", "zh": "六道菜", "role": "宾", "attach": -1 },
+        { "en": "for dinner", "zh": "为晚饭", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The village where I grew up has changed a lot in recent years.",
+      "zh": "我长大的村庄近年来变化很大。",
+      "tag": "定语从句 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "自然",
+      "backbone": "The village has changed a lot.",
+      "chunks": [
+        { "en": "The village", "zh": "村庄", "role": "主", "attach": -1 },
+        { "en": "where I grew up", "zh": "我长大的", "role": "定", "attach": 0 },
+        { "en": "has changed", "zh": "发生了变化", "role": "谓", "attach": -1 },
+        { "en": "a lot", "zh": "很大", "role": "状", "attach": 2 },
+        { "en": "in recent years", "zh": "近年来", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "If the machine stops working, press the red button on the left at once.",
+      "zh": "如果机器停止运转，立刻按下左边的红色按钮。",
+      "tag": "条件从句 · 地点定语 · 进阶",
+      "level": 2,
+      "theme": "科技",
+      "backbone": "Press the red button.",
+      "chunks": [
+        { "en": "If the machine stops working", "zh": "如果机器停止运转", "role": "从句", "attach": -1 },
+        { "en": "press", "zh": "按下", "role": "谓", "attach": -1 },
+        { "en": "the red button", "zh": "红色按钮", "role": "宾", "attach": -1 },
+        { "en": "on the left", "zh": "左边的", "role": "定", "attach": 2 },
+        { "en": "at once", "zh": "立刻", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The report shows that more young people choose to live in big cities after graduation.",
+      "zh": "报告显示，更多年轻人毕业后选择留在大城市生活。",
+      "tag": "宾语从句 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "社会",
+      "backbone": "The report shows that.",
+      "chunks": [
+        { "en": "The report", "zh": "报告", "role": "主", "attach": -1 },
+        { "en": "shows", "zh": "显示", "role": "谓", "attach": -1 },
+        { "en": "that more young people choose to live in big cities", "zh": "更多年轻人选择留在大城市生活", "role": "从句", "attach": 1 },
+        { "en": "after graduation", "zh": "毕业后", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The project we finished last week taught us how to work as a team.",
+      "zh": "上周完成的项目教会了我们如何团队合作。",
+      "tag": "定语从句 · 宾语从句 · 进阶",
+      "level": 2,
+      "theme": "校园",
+      "backbone": "The project taught us.",
+      "chunks": [
+        { "en": "The project", "zh": "这个项目", "role": "主", "attach": -1 },
+        { "en": "we finished last week", "zh": "我们上周完成的", "role": "定", "attach": 0 },
+        { "en": "taught", "zh": "教会了", "role": "谓", "attach": -1 },
+        { "en": "us", "zh": "我们", "role": "宾", "attach": -1 },
+        { "en": "how to work as a team", "zh": "如何团队合作", "role": "从句", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Whenever I feel tired, I take a short walk by the river.",
+      "zh": "每当我感到累的时候，就会去河边散一会儿步。",
+      "tag": "时间从句 · 介词定语 · 进阶",
+      "level": 2,
+      "theme": "生活",
+      "backbone": "I take a short walk.",
+      "chunks": [
+        { "en": "Whenever I feel tired", "zh": "每当我感到累", "role": "从句", "attach": -1 },
+        { "en": "I", "zh": "我", "role": "主", "attach": -1 },
+        { "en": "take", "zh": "进行", "role": "谓", "attach": -1 },
+        { "en": "a short walk", "zh": "一次短途散步", "role": "宾", "attach": -1 },
+        { "en": "by the river", "zh": "在河边", "role": "定", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "The lake looks like a mirror in the early morning when the wind stops.",
+      "zh": "清晨风停的时候，湖面像一面镜子。",
+      "tag": "时间状语 · 时间从句 · 进阶",
+      "level": 2,
+      "theme": "自然",
+      "backbone": "The lake looks like a mirror.",
+      "chunks": [
+        { "en": "The lake", "zh": "湖面", "role": "主", "attach": -1 },
+        { "en": "looks like", "zh": "看起来像", "role": "谓", "attach": -1 },
+        { "en": "a mirror", "zh": "一面镜子", "role": "宾", "attach": -1 },
+        { "en": "in the early morning", "zh": "在清晨", "role": "状", "attach": 1 },
+        { "en": "when the wind stops", "zh": "风停的时候", "role": "从句", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The app can translate a whole page into Chinese in a few seconds.",
+      "zh": "这款应用能在几秒钟内把整页内容翻译成中文。",
+      "tag": "方向状语 · 时间状语 · 进阶",
+      "level": 2,
+      "theme": "科技",
+      "backbone": "The app can translate a whole page.",
+      "chunks": [
+        { "en": "The app", "zh": "这款应用", "role": "主", "attach": -1 },
+        { "en": "can translate", "zh": "能翻译", "role": "谓", "attach": -1 },
+        { "en": "a whole page", "zh": "整页内容", "role": "宾", "attach": -1 },
+        { "en": "into Chinese", "zh": "成中文", "role": "状", "attach": 1 },
+        { "en": "in a few seconds", "zh": "在几秒内", "role": "状", "attach": 1 }
+      ]
+    },
+    {
+      "ls": "The old man told the children a story about the war.",
+      "zh": "老人给孩子们讲了一个关于战争的故事。",
+      "tag": "双宾语 · 介词定语 · 进阶",
+      "level": 2,
+      "theme": "生活",
+      "backbone": "The old man told the children a story.",
+      "chunks": [
+        { "en": "The old man", "zh": "老人", "role": "主", "attach": -1 },
+        { "en": "told", "zh": "讲给", "role": "谓", "attach": -1 },
+        { "en": "the children", "zh": "孩子们", "role": "宾", "attach": -1 },
+        { "en": "a story", "zh": "一个故事", "role": "宾", "attach": -1 },
+        { "en": "about the war", "zh": "关于战争的", "role": "定", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "The professor from the Dept. of Biology explained the experiment to the new students with great patience.",
+      "zh": "生物系的教授非常耐心地给新生们讲解了这个实验。",
+      "tag": "定语 · 状语 · 高中",
+      "level": 3,
+      "theme": "校园",
+      "backbone": "The professor explained the experiment.",
+      "chunks": [
+        { "en": "The professor", "zh": "教授", "role": "主", "attach": -1 },
+        { "en": "from the Dept. of Biology", "zh": "生物系的", "role": "定", "attach": 0 },
+        { "en": "explained", "zh": "讲解了", "role": "谓", "attach": -1 },
+        { "en": "the experiment", "zh": "这个实验", "role": "宾", "attach": -1 },
+        { "en": "to the new students", "zh": "给新生们", "role": "状", "attach": 2 },
+        { "en": "with great patience", "zh": "非常耐心地", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Although it was raining heavily, the students who had finished their exams gathered in the hall to celebrate.",
+      "zh": "尽管雨下得很大，考完试的学生们还是聚在大厅里庆祝。",
+      "tag": "让步从句 · 定语从句 · 高中",
+      "level": 3,
+      "theme": "校园",
+      "backbone": "The students gathered.",
+      "chunks": [
+        { "en": "Although it was raining heavily", "zh": "尽管雨下得很大", "role": "从句", "attach": -1 },
+        { "en": "the students", "zh": "学生们", "role": "主", "attach": -1 },
+        { "en": "who had finished their exams", "zh": "考完试的", "role": "定", "attach": 1 },
+        { "en": "gathered", "zh": "聚在一起", "role": "谓", "attach": -1 },
+        { "en": "in the hall", "zh": "在大厅里", "role": "状", "attach": 3 },
+        { "en": "to celebrate", "zh": "庆祝", "role": "状", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "What impressed me most was the way she solved the problem under such pressure.",
+      "zh": "最令我印象深刻的是她在如此压力下解决问题的方式。",
+      "tag": "主语从句 · 定语从句 · 高中",
+      "level": 3,
+      "theme": "生活",
+      "backbone": "What impressed me most was the way.",
+      "chunks": [
+        { "en": "What impressed me most", "zh": "最令我印象深刻的", "role": "从句", "attach": -1 },
+        { "en": "was", "zh": "是", "role": "谓", "attach": -1 },
+        { "en": "the way", "zh": "那种方式", "role": "宾", "attach": -1 },
+        { "en": "she solved the problem", "zh": "她解决问题", "role": "从句", "attach": 2 },
+        { "en": "under such pressure", "zh": "在如此压力下", "role": "状", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "The book that my teacher recommended last week has changed the way I think about failure.",
+      "zh": "老师上周推荐的那本书改变了我看待失败的方式。",
+      "tag": "定语从句 · 高中",
+      "level": 3,
+      "theme": "校园",
+      "backbone": "The book has changed the way.",
+      "chunks": [
+        { "en": "The book", "zh": "那本书", "role": "主", "attach": -1 },
+        { "en": "that my teacher recommended last week", "zh": "老师上周推荐的", "role": "定", "attach": 0 },
+        { "en": "has changed", "zh": "改变了", "role": "谓", "attach": -1 },
+        { "en": "the way", "zh": "方式", "role": "宾", "attach": -1 },
+        { "en": "I think about failure", "zh": "我看待失败", "role": "从句", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "Because the train was delayed by the storm, we had to wait at the station until midnight.",
+      "zh": "由于暴风雨导致火车晚点，我们不得不在车站等到午夜。",
+      "tag": "原因从句 · 状语 · 高中",
+      "level": 3,
+      "theme": "生活",
+      "backbone": "We had to wait.",
+      "chunks": [
+        { "en": "Because the train was delayed by the storm", "zh": "因为火车因暴风雨晚点", "role": "从句", "attach": -1 },
+        { "en": "we", "zh": "我们", "role": "主", "attach": -1 },
+        { "en": "had to wait", "zh": "不得不等", "role": "谓", "attach": -1 },
+        { "en": "at the station", "zh": "在车站", "role": "状", "attach": 2 },
+        { "en": "until midnight", "zh": "直到午夜", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "The scientist whose research won the international prize will give a lecture to the first-year students tomorrow.",
+      "zh": "那位研究获得国际奖项的科学家明天将给一年级学生做讲座。",
+      "tag": "定语从句 · 状语 · 高中",
+      "level": 3,
+      "theme": "科技",
+      "backbone": "The scientist will give a lecture.",
+      "chunks": [
+        { "en": "The scientist", "zh": "科学家", "role": "主", "attach": -1 },
+        { "en": "whose research won the international prize", "zh": "研究获得国际奖项的", "role": "定", "attach": 0 },
+        { "en": "will give", "zh": "将做", "role": "谓", "attach": -1 },
+        { "en": "a lecture", "zh": "一场讲座", "role": "宾", "attach": -1 },
+        { "en": "to the first-year students", "zh": "给一年级学生", "role": "状", "attach": 2 },
+        { "en": "tomorrow", "zh": "明天", "role": "状", "attach": 2 }
+      ]
+    },
+    {
+      "ls": "Although the journey was long and exhausting, the view from the top of the mountain made us forget how tired we were.",
+      "zh": "虽然旅途漫长而疲惫，但山顶的景色让我们忘记了自己有多累。",
+      "tag": "让步从句 · 宾语从句 · 高中",
+      "level": 3,
+      "theme": "自然",
+      "backbone": "The view made us forget.",
+      "chunks": [
+        { "en": "Although the journey was long and exhausting", "zh": "虽然旅途漫长而疲惫", "role": "从句", "attach": -1 },
+        { "en": "the view", "zh": "景色", "role": "主", "attach": -1 },
+        { "en": "from the top of the mountain", "zh": "山顶的", "role": "定", "attach": 1 },
+        { "en": "made", "zh": "让", "role": "谓", "attach": -1 },
+        { "en": "us", "zh": "我们", "role": "宾", "attach": -1 },
+        { "en": "forget how tired we were", "zh": "忘记自己有多累", "role": "从句", "attach": 4 }
+      ]
+    },
+    {
+      "ls": "The girl sitting by the window kept reading the letter that her grandmother had sent from the countryside.",
+      "zh": "坐在窗边的女孩一直读着奶奶从乡下寄来的那封信。",
+      "tag": "分词定语 · 定语从句 · 高中",
+      "level": 3,
+      "theme": "生活",
+      "backbone": "The girl kept reading the letter.",
+      "chunks": [
+        { "en": "The girl", "zh": "女孩", "role": "主", "attach": -1 },
+        { "en": "sitting by the window", "zh": "坐在窗边的", "role": "定", "attach": 0 },
+        { "en": "kept reading", "zh": "一直读着", "role": "谓", "attach": -1 },
+        { "en": "the letter", "zh": "那封信", "role": "宾", "attach": -1 },
+        { "en": "that her grandmother had sent from the countryside", "zh": "奶奶从乡下寄来的", "role": "定", "attach": 3 }
+      ]
+    },
+    {
+      "ls": "If you want to improve your speaking skills, you should practice every day with someone who can correct your mistakes.",
+      "zh": "如果你想提高口语能力，就应该每天和一个能纠正你错误的人练习。",
+      "tag": "条件从句 · 定语从句 · 高中",
+      "level": 3,
+      "theme": "校园",
+      "backbone": "You should practice.",
+      "chunks": [
+        { "en": "If you want to improve your speaking skills", "zh": "如果你想提高口语能力", "role": "从句", "attach": -1 },
+        { "en": "you", "zh": "你", "role": "主", "attach": -1 },
+        { "en": "should practice", "zh": "应该练习", "role": "谓", "attach": -1 },
+        { "en": "every day", "zh": "每天", "role": "状", "attach": 2 },
+        { "en": "with someone", "zh": "和一个人", "role": "状", "attach": 2 },
+        { "en": "who can correct your mistakes", "zh": "能纠正你错误的", "role": "从句", "attach": 4 }
+      ]
+    },
+    {
+      "ls": "The moment the lights went out, everyone in the room realized that the surprise party had just begun.",
+      "zh": "灯熄灭的那一刻，房间里的每个人都意识到惊喜派对刚刚开始。",
+      "tag": "时间从句 · 宾语从句 · 高中",
+      "level": 3,
+      "theme": "生活",
+      "backbone": "Everyone realized that.",
+      "chunks": [
+        { "en": "The moment the lights went out", "zh": "灯熄灭的那一刻", "role": "从句", "attach": -1 },
+        { "en": "everyone", "zh": "每个人", "role": "主", "attach": -1 },
+        { "en": "in the room", "zh": "房间里的", "role": "定", "attach": 1 },
+        { "en": "realized", "zh": "意识到", "role": "谓", "attach": -1 },
+        { "en": "that the surprise party had just begun", "zh": "惊喜派对刚刚开始", "role": "从句", "attach": 3 }
+      ]
+    }
+  ]
+}

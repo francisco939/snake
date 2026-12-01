@@ -1,0 +1,16 @@
+# Godot
+.godot/
+.import/
+export_presets.cfg
+*.tmp
+
+# Generated test output
+en_snake/game_shots/
+
+# Trae share packages / screenshots
+.trae-html-share-packages/
+.screenshots/
+
+# OS
+Thumbs.db
+.DS_Store

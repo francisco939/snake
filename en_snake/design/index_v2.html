@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Sentence Snake · Editorial Edition</title>
+<style>
+:root{
+  --paper:#f2ecdf; --paper-2:#e9e1d1; --ink:#171512; --ink-2:#2a2722;
+  --muted:#6d6558; --line:rgba(23,21,18,.16); --line-2:rgba(23,21,18,.08);
+  --accent:#df4a32; --accent-2:#c63a24; --butter:#efc45a; --mint:#83c9a8;
+  --sky:#8dbfd4; --lav:#a79ad8; --cream:#fff8e8;
+  --display:"Arial Rounded MT Bold","Segoe UI Black","Microsoft YaHei",sans-serif;
+  --body:"Segoe UI","Microsoft YaHei",sans-serif;
+  --mono:"Consolas","SFMono-Regular",monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:#cfc7b7;}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased;}
+.screen{
+  width:1440px;height:900px;position:relative;overflow:hidden;padding:34px 64px 30px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(110% 80% at 10% 0%,rgba(255,255,255,.78),transparent 52%),
+    radial-gradient(90% 80% at 100% 100%,rgba(96,72,40,.13),transparent 58%),
+    repeating-linear-gradient(0deg,rgba(23,21,18,.022) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px);
+}
+.screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 100% at 50% 45%,transparent 62%,rgba(60,46,28,.14) 100%);
+}
+.screen > *{position:relative;z-index:2;}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.display{font-family:var(--display);}
+.accent{color:var(--accent);}
+.header{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand img{width:40px;height:40px;object-fit:contain;background:var(--cream);border:1px solid var(--line);border-radius:50%;padding:2px;filter:drop-shadow(0 4px 4px rgba(23,21,18,.14));}
+.wordmark{font-family:var(--display);font-size:17px;letter-spacing:.05em;line-height:1;}
+.wordmark small{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.24em;color:var(--muted);margin-top:4px;font-weight:400;}
+.nav{display:flex;align-items:center;gap:26px;}
+.nav span{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:var(--muted);}
+.nav .on{color:var(--ink);position:relative;}
+.nav .on::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--accent);}
+.role{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;width:22px;height:22px;border-radius:50%;color:var(--ink);flex:none;font-family:var(--body);}
+.role-主{background:var(--sky);}
+.role-谓{background:var(--accent);color:var(--cream);}
+.role-宾{background:var(--butter);}
+.role-定{background:var(--mint);}
+.role-状{background:var(--lav);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:22px;
+  background:var(--ink);color:var(--cream);border:0;padding:14px 14px 14px 22px;
+  font-family:var(--body);font-size:14px;font-weight:800;letter-spacing:.05em;
+  border-radius:3px;box-shadow:0 3px 0 rgba(23,21,18,.18);cursor:pointer;
+}
+.btn .sq{width:32px;height:32px;background:var(--accent);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px;border-radius:2px;}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;}
+.textlink{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px;}
+.stamp{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:6px 10px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;transform:rotate(-1.5deg);}
+.stamp i{width:6px;height:6px;background:var(--accent);border-radius:50%;display:block;}
+.footerline{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);z-index:3;}
+.sec-label{display:flex;align-items:center;gap:10px;}
+.sec-label::before{content:"";width:22px;height:1px;background:var(--accent);display:block;}
+.menu-stage{display:grid;grid-template-columns:780px 1fr;gap:18px;height:762px;padding-top:30px;}
+.menu-title{font-family:var(--display);font-size:118px;line-height:.82;letter-spacing:-.045em;margin:16px 0 0;}
+.menu-title .dot{color:var(--accent);}
+.menu-cn{margin-top:16px;font-size:16px;font-weight:800;letter-spacing:.22em;color:var(--ink);}
+.menu-lede{margin-top:15px;max-width:500px;font-size:14px;line-height:1.8;color:var(--muted);}
+.menu-note{margin-top:18px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--muted);}
+.index-head{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--ink);padding-top:9px;margin-top:26px;}
+.sent-row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:12px 0 12px 10px;border-bottom:1px solid var(--line);position:relative;}
+.sent-row.active{background:linear-gradient(90deg,rgba(223,74,50,.09),transparent 72%);}
+.sent-row.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;background:var(--accent);}
+.sent-no{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.sent-en{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sent-row.active .sent-en{font-size:15px;}
+.sent-meta{display:flex;align-items:center;gap:9px;margin-top:4px;}
+.sent-meta span{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--muted);}
+.sent-right{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--muted);}
+.sent-row.active .sent-right{color:var(--accent);}
+.cta-row{display:flex;align-items:center;gap:24px;margin-top:26px;}
+.still{position:relative;height:100%;}
+.still .ring{position:absolute;right:-30px;top:104px;width:500px;height:500px;border:1px solid rgba(23,21,18,.14);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(223,74,50,.08),transparent 66%);}
+.still .ghost{position:absolute;right:-8px;top:-26px;font-family:var(--display);font-size:300px;line-height:1;color:rgba(23,21,18,.055);letter-spacing:-.08em;}
+.snake-line{position:absolute;right:10px;top:248px;display:flex;align-items:center;}
+.snake-line .seg{width:82px;height:66px;border-radius:18px;margin-left:-14px;box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(0,0,0,.12),0 10px 16px rgba(23,21,18,.16);}
+.seg.c1{background:var(--butter);}
+.seg.c2{background:var(--mint);}
+.seg.c3{background:var(--lav);}
+.seg.c4{background:var(--sky);}
+.snake-line img{width:212px;height:212px;object-fit:contain;position:relative;z-index:3;margin-left:-38px;filter:drop-shadow(0 18px 18px rgba(23,21,18,.2));transform:rotate(-6deg);}
+.cup{position:absolute;width:138px;text-align:center;}
+.cup img{width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(23,21,18,.18));}
+.cup .tagline{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid rgba(23,21,18,.16);padding:4px 8px 4px 5px;font-size:11px;font-weight:800;box-shadow:0 3px 0 rgba(23,21,18,.1);margin-top:-8px;transform:rotate(-1deg);}
+.cup .tagline .role{width:17px;height:17px;font-size:8px;}
+.still .vlabel{position:absolute;right:-36px;top:88px;writing-mode:vertical-rl;font-family:var(--mono);font-size:8px;letter-spacing:.24em;color:var(--muted);}
+.still .ground{position:absolute;left:0;right:-60px;bottom:62px;height:1px;background:var(--ink);opacity:.35;}
+.still .ground-note{position:absolute;left:0;bottom:38px;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);}
+.still .caption{position:absolute;right:0;bottom:38px;text-align:right;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);line-height:1.8;}
+.prep-stage{height:762px;padding-top:26px;position:relative;}
+.prep-top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:16px;}
+.prep-title{font-family:var(--display);font-size:62px;line-height:.9;letter-spacing:-.035em;}
+.prep-title small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:10px;font-weight:400;}
+.countdown{display:flex;align-items:flex-end;gap:16px;}
+.countdown .num{font-family:var(--display);font-size:118px;line-height:.68;color:var(--accent);letter-spacing:-.05em;}
+.countdown .meta{text-align:right;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);line-height:1.9;padding-bottom:6px;}
+.prep-grid{display:grid;grid-template-columns:440px 1fr;gap:56px;padding-top:26px;height:572px;}
+.quote{border-left:3px solid var(--accent);padding-left:24px;}
+.quote .q-label{font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--muted);margin-bottom:14px;}
+.quote .en{font-family:var(--display);font-size:26px;line-height:1.45;letter-spacing:-.01em;}
+.quote .en em{font-style:normal;background:linear-gradient(transparent 64%,rgba(239,196,90,.6) 64%);}
+.quote .zh{margin-top:15px;font-size:12.5px;line-height:1.85;color:var(--muted);}
+.focus-list{margin-top:22px;display:flex;flex-direction:column;gap:8px;}
+.focus-list div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line-2);padding-bottom:7px;font-size:10px;color:var(--muted);}
+.focus-list b{color:var(--ink);font-weight:700;}
+.chunk-list2{border-top:1px solid var(--ink);}
+.chunk2{display:grid;grid-template-columns:32px 24px 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);}
+.chunk2 .no{font-family:var(--mono);font-size:9px;color:var(--muted);}
+.chunk2 .en{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;}
+.chunk2 .zh{font-size:10px;color:var(--muted);margin-top:3px;}
+.chunk2 .attach{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--accent);white-space:nowrap;}
+.chunk2 .role{width:22px;height:22px;font-size:10px;}
+.prep-actions{position:absolute;left:0;right:0;bottom:4px;display:flex;align-items:center;justify-content:space-between;}
+.prep-side-note{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);line-height:1.8;text-align:right;}
+.prep-ghost{position:absolute;right:-18px;bottom:22px;font-family:var(--display);font-size:220px;line-height:.8;color:rgba(23,21,18,.045);pointer-events:none;}
+.game-top{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);}
+.game-left{display:flex;align-items:baseline;gap:18px;}
+.game-title{font-family:var(--display);font-size:19px;letter-spacing:.03em;}
+.game-meta{display:flex;align-items:center;gap:18px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--muted);}
+.game-meta b{color:var(--ink);font-weight:700;}
+.game-right{display:flex;align-items:center;gap:18px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;}
+.game-right .score{font-family:var(--display);font-size:22px;letter-spacing:0;}
+.board-wrap{position:absolute;left:64px;top:156px;width:898px;height:592px;}
+.board{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 36%,#27221b 0%,#1b1916 62%,#15130f 100%);border:1px solid var(--ink);border-radius:2px;overflow:hidden;}
+.board::before{content:"";position:absolute;inset:8px;border:1px solid rgba(242,236,223,.16);pointer-events:none;z-index:2;}
+.board::after{content:"";position:absolute;inset:0;background:radial-gradient(78% 70% at 50% 45%,transparent 48%,rgba(0,0,0,.34) 100%);pointer-events:none;z-index:2;}
+.board .grid{position:absolute;inset:9px;background-image:radial-gradient(rgba(242,236,223,.24) 1px,transparent 1px);background-size:22px 22px;opacity:.75;}
+.board .frame-label{position:absolute;top:-10px;left:18px;background:var(--paper);padding:0 8px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;z-index:3;}
+.board .combo{position:absolute;right:20px;top:18px;z-index:4;background:var(--cream);border:1px solid var(--ink);padding:5px 9px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--accent);transform:rotate(1.5deg);}
+.seg2{position:absolute;width:70px;height:56px;border-radius:15px;transform:translate(-50%,-50%);z-index:1;box-shadow:inset 0 4px 0 rgba(255,255,255,.36),inset 0 -5px 0 rgba(0,0,0,.2);}
+.seg2.c1{background:var(--butter);}
+.seg2.c2{background:var(--mint);}
+.seg2.c3{background:var(--lav);}
+.seg2.c4{background:var(--sky);}
+.snake2{position:absolute;width:132px;height:132px;object-fit:contain;transform:translate(-50%,-50%) rotate(-5deg);z-index:4;filter:drop-shadow(0 16px 16px rgba(0,0,0,.4));}
+.tok2{position:absolute;width:118px;text-align:center;transform:translate(-50%,-50%);z-index:3;}
+.tok2 img{width:108px;height:108px;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.35));}
+.tok2 .tag{display:inline-flex;align-items:center;gap:5px;background:var(--cream);color:var(--ink);border:1px solid rgba(23,21,18,.2);padding:4px 7px 4px 4px;font-size:11px;font-weight:800;margin-top:-9px;box-shadow:0 3px 0 rgba(0,0,0,.18);white-space:nowrap;position:relative;z-index:2;}
+.tok2 .tag .role{width:17px;height:17px;font-size:8px;}
+.tok2.now::before{content:"";position:absolute;left:50%;top:36px;width:148px;height:148px;transform:translate(-50%,-50%);border:1px dashed rgba(239,196,90,.7);border-radius:50%;}
+.tok2 .next{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:var(--butter);color:var(--ink);font-family:var(--mono);font-size:7px;letter-spacing:.14em;padding:3px 6px;border:1px solid rgba(23,21,18,.3);}
+.tok2.bad::after{content:"";position:absolute;right:2px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent);}
+.great-stamp{position:absolute;left:47%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);z-index:6;width:178px;height:178px;border-radius:50%;background:var(--cream);border:2px solid var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.great-stamp .g{font-family:var(--display);font-size:38px;color:var(--accent);line-height:1;letter-spacing:-.03em;}
+.great-stamp .plus{font-family:var(--mono);font-size:9px;letter-spacing:.14em;margin-top:8px;color:var(--ink);}
+.great-stamp::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(23,21,18,.35);border-radius:50%;}
+.order-col{position:absolute;left:1002px;top:156px;width:374px;height:592px;}
+.order-title{font-family:var(--display);font-size:36px;line-height:1;letter-spacing:-.02em;}
+.order-sub{margin-top:8px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);}
+.order-list{margin-top:16px;border-top:1px solid var(--ink);}
+.o-row{display:grid;grid-template-columns:22px 22px 1fr auto;gap:9px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);}
+.o-row .no{font-family:var(--mono);font-size:8px;color:var(--muted);}
+.o-row .role{width:19px;height:19px;font-size:8px;}
+.o-row .en{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.o-row .st{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--muted);}
+.o-row.done{opacity:.48;}
+.o-row.now{background:linear-gradient(90deg,rgba(223,74,50,.1),transparent 80%);}
+.o-row.now .st{color:var(--accent);}
+.o-row.lock{opacity:.34;}
+.order-next{margin-top:18px;background:var(--ink);color:var(--cream);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.order-next .lab{font-family:var(--mono);font-size:7.5px;letter-spacing:.18em;color:rgba(255,248,232,.55);}
+.order-next .val{font-size:14px;font-weight:800;margin-top:5px;}
+.order-next .big-role{width:38px;height:38px;font-size:15px;}
+.game-zh{position:absolute;left:64px;bottom:24px;width:898px;}
+.game-zh .lab{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);margin-bottom:9px;}
+.game-zh .line{font-size:23px;font-weight:800;letter-spacing:.02em;line-height:1.4;}
+.game-zh .done{color:var(--ink);}
+.game-zh .now{color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:1px;}
+.game-zh .blank{color:rgba(23,21,18,.22);letter-spacing:.12em;}
+.lives2{position:absolute;right:64px;bottom:26px;text-align:right;}
+.lives2 .lab{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);margin-bottom:7px;}
+.lives2 .hearts{display:flex;gap:6px;justify-content:flex-end;}
+.lives2 .h{width:20px;height:20px;background:var(--accent);border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);}
+.lives2 .h.off{background:transparent;border:1px solid var(--line);box-shadow:none;}
+.struct-stage{height:762px;padding-top:24px;position:relative;}
+.struct-top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:14px;}
+.struct-title{font-family:var(--display);font-size:54px;line-height:.9;letter-spacing:-.035em;}
+.struct-title small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:10px;font-weight:400;}
+.struct-meta{display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--muted);}
+.struct-meta .stars{font-size:26px;letter-spacing:3px;color:var(--accent);}
+.tree2{position:relative;height:458px;margin-top:14px;}
+.tree2 svg{position:absolute;inset:0;width:100%;height:100%;}
+.root2{position:absolute;left:548px;top:0;width:216px;text-align:center;}
+.root2 .en{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:-.02em;}
+.root2 .sub{margin-top:7px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);}
+.root2::after{content:"";display:block;width:54px;height:3px;background:var(--accent);margin:11px auto 0;}
+.col2{position:absolute;top:154px;width:286px;}
+.col2 .lab{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);margin-bottom:9px;}
+.col2 .role{width:20px;height:20px;font-size:9px;}
+.col2 .en{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25;}
+.col2 .zh{font-size:10px;color:var(--muted);margin-top:4px;}
+.mod2{position:absolute;left:40px;top:286px;width:286px;padding-left:16px;border-left:1px dashed rgba(23,21,18,.35);}
+.mod2 .lab{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--muted);margin-bottom:7px;}
+.mod2 .role{width:19px;height:19px;font-size:9px;}
+.mod2 .en{font-size:13px;font-weight:800;line-height:1.3;}
+.mod2 .zh{font-size:9px;color:var(--muted);margin-top:3px;}
+.mod2 .attach{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--accent);margin-top:6px;}
+.backbone{display:grid;grid-template-columns:1.25fr 1fr auto;gap:30px;border-top:1px solid var(--ink);padding-top:13px;margin-top:8px;align-items:start;}
+.backbone .lab{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted);margin-bottom:7px;}
+.backbone .big{font-family:var(--display);font-size:21px;line-height:1.3;letter-spacing:-.01em;}
+.backbone .big em{font-style:normal;color:var(--accent);}
+.backbone .text{font-size:10.5px;line-height:1.75;color:var(--muted);}
+.backbone .text b{color:var(--ink);font-weight:700;}
+.struct-cta{display:flex;align-items:center;gap:16px;}
+.struct-ghost{position:absolute;right:-16px;bottom:8px;font-family:var(--display);font-size:200px;line-height:.8;color:rgba(23,21,18,.04);pointer-events:none;}
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-7px) rotate(-4deg);}}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.42;}50%{transform:translate(-50%,-50%) scale(1.06);opacity:1;}}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(.72);}65%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1.04);}100%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1);}}
+.menu-copy > *{animation:rise .65s cubic-bezier(.2,.8,.2,1) both;}
+.menu-copy > *:nth-child(2){animation-delay:.06s;}
+.menu-copy > *:nth-child(3){animation-delay:.12s;}
+.menu-copy > *:nth-child(4){animation-delay:.18s;}
+.menu-copy > *:nth-child(5){animation-delay:.24s;}
+.menu-copy > *:nth-child(6){animation-delay:.30s;}
+.still{animation:rise .9s .12s cubic-bezier(.2,.8,.2,1) both;}
+.snake-line img{animation:bob 4.8s ease-in-out infinite;}
+.cup img{animation:float 5.2s ease-in-out infinite;}
+.cup:nth-of-type(2) img{animation-delay:-1.6s;}
+.cup:nth-of-type(3) img{animation-delay:-3.1s;}
+.tok2.now::before{animation:pulse 2.4s ease-in-out infinite;}
+.great-stamp{animation:pop .9s .12s cubic-bezier(.2,.8,.2,1) both;}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<section class="screen" id="s1">
+  <header class="header">
+    <div class="brand">
+      <img src="../assets/snake_head.png" alt="snake">
+      <div class="wordmark">SENTENCE SNAKE<small>长句组块贪吃蛇 · GODOT 4</small></div>
+    </div>
+    <nav class="nav">
+      <span class="on">PLAY</span>
+      <span>SENTENCES</span>
+      <span>STRUCTURE</span>
+      <span>练习模式</span>
+    </nav>
+  </header>
+
+  <div class="menu-stage">
+    <div class="menu-copy">
+      <div class="mono sec-label">01 / SENTENCE SNAKE</div>
+      <h1 class="menu-title">SENTENCE<br>SNAKE<span class="dot">.</span></h1>
+      <div class="menu-cn">长句组块贪吃蛇</div>
+      <p class="menu-lede">把英语长句拆成语法词块，按顺序吃掉。一词一节，句子越吃越长。</p>
+
+      <div class="index-head">
+        <span class="mono">CHOOSE A SENTENCE</span>
+        <span class="mono">03 AVAILABLE</span>
+      </div>
+
+      <div class="sent-row active">
+        <span class="sent-no">01</span>
+        <div>
+          <div class="sent-en">The professor from the Dept. of Biology explained...</div>
+          <div class="sent-meta"><span>定语从句 · 高中</span><span>6 CHUNKS</span><span>3′20″</span></div>
+        </div>
+        <span class="sent-right">PLAY →</span>
+      </div>
+      <div class="sent-row">
+        <span class="sent-no">02</span>
+        <div>
+          <div class="sent-en">Although it was raining heavily, the students...</div>
+          <div class="sent-meta"><span>让步状语从句 · 高中</span><span>7 CHUNKS</span><span>4′05″</span></div>
+        </div>
+        <span class="sent-right">→</span>
+      </div>
+      <div class="sent-row">
+        <span class="sent-no">03</span>
+        <div>
+          <div class="sent-en">What impressed me most was the way she...</div>
+          <div class="sent-meta"><span>主语从句 · 高中</span><span>6 CHUNKS</span><span>3′45″</span></div>
+        </div>
+        <span class="sent-right">→</span>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn">开始这一句 <span class="sq">→</span></button>
+        <a class="textlink" href="#">先看词块</a>
+      </div>
+      <div class="menu-note">方向键 / WASD 移动 · 空格暂停 · 每句三星</div>
+    </div>
+
+    <div class="still">
+      <div class="ghost">01</div>
+      <div class="ring"></div>
+      <div class="vlabel">TOY VINYL · WORD CHUNKS · EAT IN ORDER</div>
+
+      <div class="snake-line">
+        <div class="seg c4"></div>
+        <div class="seg c3"></div>
+        <div class="seg c2"></div>
+        <div class="seg c1"></div>
+        <img src="../assets/snake_head.png" alt="snake head">
+      </div>
+
+      <div class="cup" style="left:18px;top:44px;">
+        <img src="../assets/cupcake_pink.png" alt="cupcake">
+        <div class="tagline"><span class="role role-主">主</span>professor</div>
+      </div>
+      <div class="cup" style="left:6px;top:410px;">
+        <img src="../assets/cupcake_mint.png" alt="cupcake">
+        <div class="tagline"><span class="role role-谓">谓</span>explained</div>
+      </div>
+      <div class="cup" style="right:0;top:496px;">
+        <img src="../assets/cupcake_lemon.png" alt="cupcake">
+        <div class="tagline"><span class="role role-宾">宾</span>the experiment</div>
+      </div>
+
+      <div class="ground"></div>
+      <div class="ground-note">EAT IN ORDER / 一词一节</div>
+      <div class="caption">SENTENCE 01<br>6 CHUNKS<br>PRACTICE</div>
+    </div>
+  </div>
+
+  <div class="footerline">
+    <span>SENTENCE SNAKE — A LONG-SENTENCE GRAMMAR GAME</span>
+    <span>1440 × 900 / DESKTOP</span>
+    <span>01 / 04</span>
+  </div>
+</section>
+<section class="screen" id="s2">
+  <header class="header">
+    <div class="brand">
+      <img src="../assets/snake_head.png" alt="snake">
+      <div class="wordmark">SENTENCE SNAKE<small>长句组块贪吃蛇 · GODOT 4</small></div>
+    </div>
+    <nav class="nav">
+      <span>PLAY</span>
+      <span class="on">PREPARE</span>
+      <span>STRUCTURE</span>
+      <span>← 返回选句</span>
+    </nav>
+  </header>
+
+  <div class="prep-stage">
+    <div class="prep-top">
+      <div class="prep-title">READ THE<br>CHUNKS.<small>准备 · 记顺序 / SENTENCE 01</small></div>
+      <div class="countdown">
+        <div class="num">03</div>
+        <div class="meta">SECONDS<br>TO START<br>PRACTICE</div>
+      </div>
+    </div>
+
+    <div class="prep-grid">
+      <div class="quote">
+        <div class="q-label">SENTENCE 01 / 06 CHUNKS</div>
+        <div class="en">The professor <em>from the Dept. of Biology</em> explained the experiment <em>to the new students</em> with great patience.</div>
+        <div class="zh">生物系的教授非常耐心地给新生解释了这个实验。</div>
+        <div class="focus-list">
+          <div><span>语法焦点</span><b>后置定语 / 方式状语</b></div>
+          <div><span>句子主干</span><b>The professor explained the experiment</b></div>
+          <div><span>词块数量</span><b>6 CHUNKS</b></div>
+        </div>
+      </div>
+
+      <div class="chunk-list2">
+        <div class="chunk2">
+          <span class="no">01</span><span class="role role-主">主</span>
+          <div><div class="en">The professor</div><div class="zh">教授</div></div>
+          <span class="attach">ROOT</span>
+        </div>
+        <div class="chunk2">
+          <span class="no">02</span><span class="role role-定">定</span>
+          <div><div class="en">from the Dept. of Biology</div><div class="zh">生物系的</div></div>
+          <span class="attach">ATTACH → 01</span>
+        </div>
+        <div class="chunk2">
+          <span class="no">03</span><span class="role role-谓">谓</span>
+          <div><div class="en">explained</div><div class="zh">解释了</div></div>
+          <span class="attach">—</span>
+        </div>
+        <div class="chunk2">
+          <span class="no">04</span><span class="role role-宾">宾</span>
+          <div><div class="en">the experiment</div><div class="zh">这个实验</div></div>
+          <span class="attach">—</span>
+        </div>
+        <div class="chunk2">
+          <span class="no">05</span><span class="role role-状">状</span>
+          <div><div class="en">to the new students</div><div class="zh">给新生</div></div>
+          <span class="attach">ATTACH → 03</span>
+        </div>
+        <div class="chunk2">
+          <span class="no">06</span><span class="role role-状">状</span>
+          <div><div class="en">with great patience</div><div class="zh">非常耐心地</div></div>
+          <span class="attach">ATTACH → 03</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prep-actions">
+      <button class="btn">我记住了，开始 <span class="sq">→</span></button>
+      <div class="prep-side-note">吃错会弹开，练习模式不扣命。<br>方向键 / WASD 移动 · 空格暂停</div>
+    </div>
+    <div class="prep-ghost">02</div>
+  </div>
+
+  <div class="footerline">
+    <span>SENTENCE SNAKE — A LONG-SENTENCE GRAMMAR GAME</span>
+    <span>1440 × 900 / DESKTOP</span>
+    <span>02 / 04</span>
+  </div>
+</section>
+<section class="screen" id="s3">
+  <header class="header">
+    <div class="brand">
+      <img src="../assets/snake_head.png" alt="snake">
+      <div class="wordmark">SENTENCE SNAKE<small>长句组块贪吃蛇 · GODOT 4</small></div>
+    </div>
+    <nav class="nav">
+      <span class="on">PLAY</span>
+      <span>PREPARE</span>
+      <span>STRUCTURE</span>
+      <span>练习模式</span>
+    </nav>
+  </header>
+
+  <div class="game-top">
+    <div class="game-left">
+      <span class="game-title">SENTENCE 01</span>
+      <span class="game-meta"><b>PRACTICE</b><span>3 / 6 CHUNKS</span><span>SCORE 1,240</span><span>00:42</span></span>
+    </div>
+    <div class="game-right"><span>空格暂停</span><span>WASD / 方向键</span></div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board">
+      <div class="grid"></div>
+      <div class="combo">COMBO ×3</div>
+
+      <div class="seg2 c4" style="left:120px;top:200px;"></div>
+      <div class="seg2 c3" style="left:120px;top:280px;"></div>
+      <div class="seg2 c2" style="left:120px;top:360px;"></div>
+      <div class="seg2 c1" style="left:200px;top:360px;"></div>
+      <img class="snake2" src="../assets/snake_head.png" alt="snake head" style="left:280px;top:360px;">
+
+      <div class="tok2 now" style="left:520px;top:120px;">
+        <span class="next">NEXT</span>
+        <img src="../assets/cupcake_pink.png" alt="cupcake">
+        <div class="tag"><span class="role role-宾">宾</span>the experiment</div>
+      </div>
+      <div class="tok2" style="left:760px;top:360px;">
+        <img src="../assets/cupcake_mint.png" alt="cupcake">
+        <div class="tag"><span class="role role-状">状</span>to the new students</div>
+      </div>
+      <div class="tok2" style="left:600px;top:440px;">
+        <img src="../assets/cupcake_lemon.png" alt="cupcake">
+        <div class="tag"><span class="role role-状">状</span>with great patience</div>
+      </div>
+      <div class="tok2 bad" style="left:360px;top:440px;">
+        <img src="../assets/cupcake_pink.png" alt="cupcake">
+        <div class="tag"><span class="role role-宾">宾</span>the expression</div>
+      </div>
+      <div class="tok2 bad" style="left:200px;top:200px;">
+        <img src="../assets/cupcake_mint.png" alt="cupcake">
+        <div class="tag"><span class="role role-状">状</span>to the new teacher</div>
+      </div>
+
+      <div class="great-stamp">
+        <div class="g">GREAT!</div>
+        <div class="plus">+120 · ONE WORD, ONE SEGMENT</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-col">
+    <div class="order-title">EAT IN<br>ORDER.</div>
+    <div class="order-sub">SENTENCE 01 / 6 CHUNKS</div>
+    <div class="order-list">
+      <div class="o-row done"><span class="no">01</span><span class="role role-主">主</span><span class="en">The professor</span><span class="st">✓</span></div>
+      <div class="o-row done"><span class="no">02</span><span class="role role-定">定</span><span class="en">from the Dept. of Biology</span><span class="st">✓</span></div>
+      <div class="o-row done"><span class="no">03</span><span class="role role-谓">谓</span><span class="en">explained</span><span class="st">✓</span></div>
+      <div class="o-row now"><span class="no">04</span><span class="role role-宾">宾</span><span class="en">the experiment</span><span class="st">NOW</span></div>
+      <div class="o-row lock"><span class="no">05</span><span class="role role-状">状</span><span class="en">to the new students</span><span class="st">—</span></div>
+      <div class="o-row lock"><span class="no">06</span><span class="role role-状">状</span><span class="en">with great patience</span><span class="st">—</span></div>
+    </div>
+    <div class="order-next">
+      <div>
+        <div class="lab">NEXT CHUNK</div>
+        <div class="val">the experiment</div>
+      </div>
+      <span class="role role-宾 big-role">宾</span>
+    </div>
+  </div>
+
+  <div class="game-zh">
+    <div class="lab">中文句意 · 已吃掉 3 / 6</div>
+    <div class="line"><span class="done">教授</span> <span class="done">生物系的</span> <span class="done">解释了</span> <span class="now">这个实验</span> <span class="blank">＿＿</span> <span class="blank">＿＿</span></div>
+  </div>
+
+  <div class="lives2">
+    <div class="lab">LIVES / PRACTICE</div>
+    <div class="hearts"><span class="h"></span><span class="h"></span><span class="h"></span></div>
+  </div>
+
+  <div class="footerline">
+    <span>SENTENCE SNAKE — A LONG-SENTENCE GRAMMAR GAME</span>
+    <span>1440 × 900 / DESKTOP</span>
+    <span>03 / 04</span>
+  </div>
+</section>
+<section class="screen" id="s4">
+  <header class="header">
+    <div class="brand">
+      <img src="../assets/snake_head.png" alt="snake">
+      <div class="wordmark">SENTENCE SNAKE<small>长句组块贪吃蛇 · GODOT 4</small></div>
+    </div>
+    <nav class="nav">
+      <span>PLAY</span>
+      <span>PREPARE</span>
+      <span class="on">STRUCTURE</span>
+      <span>← 返回选句</span>
+    </nav>
+  </header>
+
+  <div class="struct-stage">
+    <div class="struct-top">
+      <div class="struct-title">SENTENCE,<br>DECOMPOSED.<small>结构 · 语法树 / SENTENCE 01</small></div>
+      <div class="struct-meta">
+        <span>6 CHUNKS</span>
+        <span class="stars">★★★</span>
+        <span>PRACTICE</span>
+      </div>
+    </div>
+
+    <div class="tree2">
+      <svg viewBox="0 0 1312 458" preserveAspectRatio="none">
+        <path d="M656 92 C656 126 183 118 183 154" stroke="rgba(23,21,18,.28)" stroke-width="1" fill="none"/>
+        <path d="M656 92 C656 126 521 118 521 154" stroke="rgba(23,21,18,.28)" stroke-width="1" fill="none"/>
+        <path d="M656 92 C656 126 859 118 859 154" stroke="rgba(23,21,18,.28)" stroke-width="1" fill="none"/>
+        <path d="M656 92 C656 126 1197 118 1197 154" stroke="rgba(23,21,18,.28)" stroke-width="1" fill="none"/>
+        <path d="M183 154 L183 286" stroke="rgba(23,21,18,.22)" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
+        <path d="M1197 154 L1197 286" stroke="rgba(23,21,18,.22)" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
+      </svg>
+
+      <div class="root2">
+        <div class="en">SENTENCE</div>
+        <div class="sub">S + V + O + A</div>
+      </div>
+
+      <div class="col2" style="left:40px;">
+        <div class="lab"><span class="role role-主">主</span>SUBJECT / 主语</div>
+        <div class="en">The professor</div>
+        <div class="zh">教授</div>
+      </div>
+      <div class="col2" style="left:378px;">
+        <div class="lab"><span class="role role-谓">谓</span>PREDICATE / 谓语</div>
+        <div class="en">explained</div>
+        <div class="zh">解释了</div>
+      </div>
+      <div class="col2" style="left:716px;">
+        <div class="lab"><span class="role role-宾">宾</span>OBJECT / 宾语</div>
+        <div class="en">the experiment</div>
+        <div class="zh">这个实验</div>
+      </div>
+      <div class="col2" style="left:1054px;">
+        <div class="lab"><span class="role role-状">状</span>ADVERBIAL / 状语</div>
+        <div class="en">to the new students</div>
+        <div class="zh">给新生</div>
+      </div>
+
+      <div class="mod2" style="left:40px;">
+        <div class="lab"><span class="role role-定">定</span>POSTMODIFIER / 后置定语</div>
+        <div class="en">from the Dept. of Biology</div>
+        <div class="zh">生物系的</div>
+        <div class="attach">ATTACH → 01 / professor</div>
+      </div>
+      <div class="mod2" style="left:1054px;">
+        <div class="lab"><span class="role role-状">状</span>PARALLEL ADVERBIAL</div>
+        <div class="en">with great patience</div>
+        <div class="zh">非常耐心地</div>
+        <div class="attach">ATTACH → 03 / explained</div>
+      </div>
+    </div>
+
+    <div class="backbone">
+      <div>
+        <div class="lab">BACKBONE / 句子主干</div>
+        <div class="big"><em>The professor</em> explained <em>the experiment</em>.</div>
+      </div>
+      <div>
+        <div class="lab">MODIFICATION / 修饰关系</div>
+        <div class="text"><b>from the Dept. of Biology</b> → professor<br><b>with great patience</b> → explained</div>
+      </div>
+      <div class="struct-cta">
+        <span class="stars" style="font-size:26px;letter-spacing:3px;color:var(--accent);">★★★</span>
+        <button class="btn">下一句 <span class="sq">→</span></button>
+      </div>
+    </div>
+
+    <div class="struct-ghost">04</div>
+  </div>
+
+  <div class="footerline">
+    <span>SENTENCE SNAKE — A LONG-SENTENCE GRAMMAR GAME</span>
+    <span>1440 × 900 / DESKTOP</span>
+    <span>04 / 04</span>
+  </div>
+</section>
+<script>
+  const p = new URLSearchParams(location.search).get('screen');
+  if (p) {
+    document.querySelectorAll('.screen').forEach((el, i) => {
+      el.style.display = (i + 1 === Number(p)) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

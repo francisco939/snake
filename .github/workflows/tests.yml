@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  godot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          include-templates: false
+
+      - name: Import project assets
+        run: godot --headless --path en_snake/game --import
+
+      - name: Run tests (desktop 1440x900)
+        run: xvfb-run -a godot --path en_snake/game -- --test --size=1440x900
+
+      - name: Run tests (mobile 390x844)
+        run: xvfb-run -a godot --path en_snake/game -- --test --size=390x844
+
+      - name: Upload test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-shots
+          path: en_snake/game_shots
+          if-no-files-found: ignore

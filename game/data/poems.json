@@ -1,0 +1,21 @@
+{
+  "levels": [
+    {
+      "id": "p01_l1",
+      "title": "使至塞上",
+      "author": "王维",
+      "line": "大漠孤烟直",
+      "chunks": [
+        {"text": "大漠", "cell": [2, 6]},
+        {"text": "孤烟", "cell": [5, 3]},
+        {"text": "直", "cell": [7, 5]}
+      ],
+      "distractors": [
+        {"text": "值", "cell": [4, 7], "family": "同音"},
+        {"text": "真", "cell": [6, 2], "family": "形近"},
+        {"text": "植", "cell": [3, 3], "family": "同音"}
+      ],
+      "hint": "先吃「大漠」，再吃「孤烟」，最后是「直」。"
+    }
+  ]
+}
