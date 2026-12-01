@@ -6,7 +6,7 @@ signal retry_requested
 signal exit_requested
 signal tree_requested
 
-const BASE_STEP := 0.34
+const BASE_STEP := 0.30
 const SPEED_MULT := 0.87
 const STEP_FLOOR := 0.12
 const LIVES_MAX := 3
@@ -50,6 +50,11 @@ var step_acc := 0.0
 var dir := Vector2i.RIGHT
 var queue: Array[Vector2i] = []
 var body: Array[Vector2i] = []
+# 上一 tick 的蛇身快照。逻辑仍是整格推进，只用于渲染插值（平滑滑行），
+# 不参与任何判定，因此 snapshot/restore 与 1368 项断言不受影响。
+var prev_body: Array[Vector2i] = []
+# 测试探针：>=0 时强制渲染插值进度，用于截取滑行中间态。-1 为正常运行。
+var interp_probe := -1.0
 var tokens: Array = []
 var grow := 0
 var stun := 0.0
@@ -99,7 +104,9 @@ func setup(main_ref: Node, idx: int, m: String, lv: Dictionary, viewport_size: V
 			level_total = maxi(1, all.size())
 	vw = viewport_size.x
 	vh = viewport_size.y
-	narrow = vw < 980.0 or vw < vh
+	# 窄屏断点按真实窗口判定；canvas_items 下 viewport 恒为 1440×900，直接用它会导致手机分支永不命中
+	var probe := UI.window_probe(Vector2(vw, vh))
+	narrow = probe.x < 980.0 or probe.x < probe.y
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_init_audio()
 	_build_ui()
@@ -212,7 +219,7 @@ func _build_hud() -> void:
 	mode_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	mode_pill.add_child(mode_label)
 
-	progress_label = UI.text("第 1 / %d 块" % count, 12 if not narrow else 10, UI.MUTED, "zh")
+	progress_label = UI.text("第 1 / %d 块" % count, 13 if not narrow else 12, UI.MUTED, "zh")
 	progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(progress_label)
 
@@ -240,14 +247,14 @@ func _build_hud() -> void:
 	score_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	score_col.custom_minimum_size = Vector2(76 if not narrow else 48, 0)
 	row.add_child(score_col)
-	score_label = UI.text("0", 20 if not narrow else 14, UI.TEXT, "display")
+	score_label = UI.text("0", 22 if not narrow else 16, UI.TEXT, "display")
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	score_col.add_child(score_label)
-	var score_cap := UI.text("SCORE", 8, UI.MUTED, "body", 2)
+	var score_cap := UI.text("SCORE", 11, UI.MUTED, "body", 2)
 	score_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	score_col.add_child(score_cap)
 
-	timer_label = UI.text("00:00", 16 if not narrow else 12, UI.LEMON, "display")
+	timer_label = UI.text("00:00", 18 if not narrow else 14, UI.LEMON, "display")
 	timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(timer_label)
 
@@ -339,6 +346,7 @@ func _reset_round() -> void:
 	body.clear()
 	var sy: int = 7 if narrow else 5
 	body = [Vector2i(2, sy), Vector2i(1, sy), Vector2i(0, sy)]
+	prev_body = body.duplicate()
 	grow = 0
 	stun = 0.0
 	invuln = 0.0
@@ -357,10 +365,10 @@ func _build_order_panel() -> void:
 	order_panel.size = Vector2(450, 586)
 	add_child(order_panel)
 
-	var title := UI.text("本句词块", 14, UI.TEXT, "zh_bold")
+	var title := UI.text("本句词块", 16, UI.TEXT, "zh_bold")
 	title.position = Vector2(20, 18)
 	order_panel.add_child(title)
-	var sub := UI.text("%d CHUNKS · 按顺序吃" % count, 9, UI.MUTED, "body", 2)
+	var sub := UI.text("%d CHUNKS · 按顺序吃" % count, 12, UI.MUTED, "body", 2)
 	sub.position = Vector2(450 - 20 - 160, 22)
 	sub.size = Vector2(160, 16)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -385,7 +393,7 @@ func _build_order_panel() -> void:
 		foot_text = "吃块顺序 = 句子顺序\n吃错会扣 1 条命 · 撞墙结束"
 	elif mode == "drill":
 		foot_text = "错块重练 · 按原句顺序吃\n吃错不扣命 · 练到顺口"
-	var foot := UI.text(foot_text, 9, UI.MUTED, "zh")
+	var foot := UI.text(foot_text, 12, UI.MUTED, "zh")
 	foot.position = Vector2(20, 516)
 	foot.add_theme_constant_override("line_spacing", 5)
 	order_panel.add_child(foot)
@@ -408,13 +416,13 @@ func _make_order_row(i: int) -> PanelContainer:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_child(col)
-	var en := UI.text(c.en, 14, UI.TEXT, "display")
+	var en := UI.text(c.en, 18 if not narrow else 16, UI.TEXT, "display")
 	en.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	en.clip_text = true
 	col.add_child(en)
-	var zh := UI.text(c.zh, 10, UI.MUTED, "zh")
+	var zh := UI.text(c.zh, 13, UI.MUTED, "zh")
 	col.add_child(zh)
-	var st := UI.text("—", 9, Color(1, 1, 1, 0.22), "display")
+	var st := UI.text("—", 12, UI.MUTED_DIM, "display")
 	st.custom_minimum_size = Vector2(30, 0)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	st.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -428,10 +436,10 @@ func _build_zh_panel(pos: Vector2, sz: Vector2) -> void:
 	zh_panel.position = pos
 	zh_panel.size = sz
 	add_child(zh_panel)
-	zh_title = UI.text("中文句意 · 已吃掉 0 / %d" % count, 9 if not narrow else 8, UI.MUTED, "body", 2)
+	zh_title = UI.text("中文句意 · 已吃掉 0 / %d" % count, 12 if not narrow else 11, UI.MUTED, "body", 2)
 	zh_title.position = Vector2(22 if not narrow else 14, 16 if not narrow else 10)
 	zh_panel.add_child(zh_title)
-	zh_rich = UI.rich(22 if not narrow else 15, "zh_bold", UI.TEXT)
+	zh_rich = UI.rich(28 if not narrow else 18, "zh_bold", UI.TEXT)
 	zh_rich.fit_content = false
 	zh_rich.scroll_active = false
 	zh_rich.clip_contents = true
@@ -456,13 +464,13 @@ func _build_side_panel(pos: Vector2, sz: Vector2) -> void:
 	left.add_theme_constant_override("separation", 4 if not narrow else 1)
 	left.custom_minimum_size = Vector2(210 if not narrow else 118, 0)
 	hb.add_child(left)
-	left.add_child(UI.text("LIVES", 9 if not narrow else 8, UI.MUTED, "body", 2))
+	left.add_child(UI.text("LIVES", 12 if not narrow else 11, UI.MUTED, "body", 2))
 	var hearts_row := HBoxContainer.new()
 	hearts_row.add_theme_constant_override("separation", 5 if not narrow else 2)
 	left.add_child(hearts_row)
 	hearts.clear()
 	for i in LIVES_MAX:
-		var h := UI.text("♥", 32 if not narrow else 22, UI.PINK, "zh_bold")
+		var h := UI.text("♥", 32 if not narrow else 24, UI.PINK, "zh_bold")
 		hearts_row.add_child(h)
 		hearts.append(h)
 	var lives_text := "吃错弹开 · 不扣命"
@@ -482,12 +490,12 @@ func _build_side_panel(pos: Vector2, sz: Vector2) -> void:
 	right.add_theme_constant_override("separation", 2 if narrow else 4)
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(right)
-	right.add_child(UI.text("NEXT CHUNK", 9 if not narrow else 8, UI.MUTED, "body", 2))
-	next_en = UI.text("", 20 if not narrow else 13, UI.TEXT, "display")
+	right.add_child(UI.text("NEXT CHUNK", 12 if not narrow else 11, UI.MUTED, "body", 2))
+	next_en = UI.text("", 22 if not narrow else 16, UI.TEXT, "display")
 	next_en.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	next_en.clip_text = true
 	right.add_child(next_en)
-	next_zh = UI.text("", 9, UI.MUTED, "zh")
+	next_zh = UI.text("", 12, UI.MUTED, "zh")
 	next_zh.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	next_zh.clip_text = true
 	right.add_child(next_zh)
@@ -578,7 +586,7 @@ func _refresh_side() -> void:
 		next_en.clip_text = false
 		next_en.custom_minimum_size = Vector2(0, 36)
 	else:
-		next_en.add_theme_font_size_override("font_size", 20 if not narrow else 13)
+		next_en.add_theme_font_size_override("font_size", 22 if not narrow else 16)
 		next_en.autowrap_mode = TextServer.AUTOWRAP_OFF
 		next_en.max_lines_visible = -1
 		next_en.clip_text = true
@@ -658,6 +666,9 @@ func _process(delta: float) -> void:
 func _tick() -> void:
 	if state != "playing":
 		return
+	# 移动前快照：渲染层据此把「整格瞬移」插值成「连续滑行」。
+	# 死亡 / 吃错弹回两条分支里 body 最终与快照一致，插值自然退化为静止。
+	prev_body = body.duplicate()
 	if not queue.is_empty():
 		dir = queue.pop_front()
 	var head: Vector2i = body[0] + dir
@@ -818,7 +829,7 @@ func _overlay_base(title: String, sub: String, pw := 400.0, ph := 330.0) -> VBox
 	col.add_theme_constant_override("separation", 12)
 	panel.add_child(col)
 	col.add_child(UI.text(title, 30, UI.CREAM, "display"))
-	var s := UI.text(sub, 12, UI.MUTED, "zh")
+	var s := UI.text(sub, 13, UI.MUTED, "zh")
 	s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(s)
 	var spacer := Control.new()
@@ -914,6 +925,7 @@ func restore(s: Dictionary) -> void:
 	body.clear()
 	for c in s.get("body", []):
 		body.append(c)
+	prev_body = body.duplicate()
 	grow = int(s.get("grow", 0))
 	stun = float(s.get("stun", 0.0))
 	invuln = float(s.get("invuln", 0.0))
@@ -949,26 +961,14 @@ func restore(s: Dictionary) -> void:
 func set_dir(d: Vector2i) -> void:
 	if state != "playing" and state != "countdown":
 		return
-	if queue.size() >= 2:
+	# 输入预排深度：格子移动每步只能转一次，深度不够时「提前打方向的连招」会被吞掉，
+	# 表现为手感发滞。3 是「连转两下 + 一闪」的上限，再深会让错误输入无法及时纠正。
+	if queue.size() >= 3:
 		return
 	var last: Vector2i = dir if queue.is_empty() else queue[-1]
 	if d == -last or d == last:
 		return
 	queue.append(d)
-
-func setDir(d) -> void:
-	if typeof(d) == TYPE_VECTOR2I:
-		set_dir(d)
-		return
-	match str(d).to_lower():
-		"up":
-			set_dir(Vector2i.UP)
-		"down":
-			set_dir(Vector2i.DOWN)
-		"left":
-			set_dir(Vector2i.LEFT)
-		"right":
-			set_dir(Vector2i.RIGHT)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
@@ -991,9 +991,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func start(level_index_ := 0, m := "practice") -> void:
 	if main:
 		main.show_game(int(level_index_), str(m))
-
-func eatNext() -> bool:
-	return debug_eat_next()
 
 func wrong() -> void:
 	debug_wrong()
@@ -1097,18 +1094,3 @@ func debug_self_hit() -> bool:
 	_tick()
 	return state == "dead"
 
-func debug_info() -> Dictionary:
-	var boxes: Array = board.token_boxes() if board else []
-	return {
-		"state": state,
-		"eaten": eaten,
-		"count": count,
-		"score": score,
-		"lives": lives,
-		"mistakes": mistakes,
-		"body_len": body.size(),
-		"expected": eaten,
-		"boxes": boxes,
-		"board_rect": Rect2(board.position, board.size) if board else Rect2(),
-		"narrow": narrow,
-	}

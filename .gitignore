@@ -7,6 +7,17 @@ export_presets.cfg
 # Generated test output
 en_snake/game_shots/
 
+# Local Godot editor data / logs
+en_snake/local/
+en_snake/userdata/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Agent scratch
+.workbuddy/
+
 # Trae share packages / screenshots
 .trae-html-share-packages/
 .screenshots/

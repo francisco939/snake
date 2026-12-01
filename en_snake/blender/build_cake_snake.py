@@ -99,7 +99,6 @@ def hex_rgb(h):
 
 M_CREAM = simple_mat("MAT-Cream", hex_rgb("FFF0D6"), 0.42, 0.0, 0.02)
 M_CAKE_BOTTOM = simple_mat("MAT-CakeBottom", hex_rgb("D9A85E"), 0.65)
-M_GREEN = simple_mat("MAT-Matcha", hex_rgb("5E9D4D"), 0.6)
 M_STRAWBERRY = simple_mat("MAT-Strawberry", hex_rgb("C9233D"), 0.45)
 M_CHERRY = simple_mat("MAT-Cherry", hex_rgb("B5122A"), 0.32)
 M_BLUEBERRY = simple_mat("MAT-Blueberry", hex_rgb("4B5A9A"), 0.38)
@@ -317,7 +316,8 @@ def build_body():
     return obj
 
 
-body = None if BLOCKS else build_body()
+if not BLOCKS:
+    build_body()
 
 # ---------------------------------------------------------------------------
 # block body: discrete cake bites with no connecting ribbon
@@ -390,8 +390,6 @@ def build_block_body():
 blocks = build_block_body() if BLOCKS else []
 
 # a thin cream line at the body top, to read as frosting edge
-cream_ribbon = None
-
 
 # ---------------------------------------------------------------------------
 # cream swirls and fruit

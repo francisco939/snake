@@ -5,6 +5,16 @@ class_name BoardView
 
 const RIPPLE_LIFE := 0.5
 
+# --- 贴纸排版常量（测量与绘制必须同源，禁止各处再写死） ---
+const CHIP_W_DESKTOP := 30.0
+const CHIP_W_MOBILE := 28.0
+const CHIP_FS_DESKTOP := 12
+const CHIP_FS_MOBILE := 11
+const STICKER_FS_DESKTOP := 20
+const STICKER_FS_MOBILE := 16
+const STICKER_FS_MIN := 15
+const STICKER_PAD := 12.0
+
 var game: Node
 var cols := 9
 var rows := 6
@@ -77,7 +87,8 @@ func cake_size() -> float:
 func sticker_height(t: Dictionary = {}) -> float:
 	if t.has("sticker_h"):
 		return float(t.sticker_h)
-	return 22.0 if mobile else 26.0
+	var base: int = STICKER_FS_MOBILE if mobile else STICKER_FS_DESKTOP
+	return float(base) + STICKER_PAD
 
 func _text_w(text: String, fs: int) -> float:
 	return font_d.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
@@ -117,35 +128,9 @@ func _two_line_layout(text: String, fs: int, max_w: float) -> Array:
 		return [l1]
 	return [l1, _fit_text(rest, fs, max_w)]
 
-func _layout_long_token(t: Dictionary, chip: float, max_w: float) -> void:
-	var text: String = t.en
-	var text_w := max_w - chip - 11.0
-	var fs := 10
-	var lines: Array = []
-	while fs >= 8:
-		lines = _two_line_layout(text, fs, text_w)
-		if not lines.is_empty():
-			break
-		fs -= 1
-	if lines.is_empty():
-		fs = 8
-		lines = [text]
-	lines = lines.slice(0, 2)
-	var widest := 0.0
-	for l in lines:
-		widest = maxf(widest, _text_w(str(l), fs))
-	t.fs = fs
-	t.lines = lines
-	t.label = str(lines[0])
-	t.w = clampf(widest + chip + 11.0, 140.0, max_w)
-	t.sticker_h = maxf(30.0, float(fs) * 2.0 + 12.0)
-
 func _sticker_max_width() -> float:
 	# 桌面同一行词块间距 285px；手机词块旁置，单侧可用约 260px
 	return 260.0 if mobile else minf(size.x - 18.0, 276.0)
-
-func _sticker_width(text: String, fs: int, chip: float) -> float:
-	return chip + 8.0 + font_d.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 12.0
 
 func _fit_text(text: String, fs: int, max_w: float) -> String:
 	if max_w <= 0.0:
@@ -159,26 +144,53 @@ func _fit_text(text: String, fs: int, max_w: float) -> String:
 			break
 	return out + "…"
 
+func _chip_w() -> float:
+	return CHIP_W_MOBILE if mobile else CHIP_W_DESKTOP
+
+func _chip_fs() -> int:
+	return CHIP_FS_MOBILE if mobile else CHIP_FS_DESKTOP
+
+func _lines_complete(lines: Array, original: String) -> bool:
+	# _two_line_layout 放不下时第二行会带省略号，这里确保两行拼起来就是原文，否则视为未排下
+	if lines.size() != 2:
+		return false
+	var joined := (str(lines[0]) + str(lines[1])).replace(" ", "")
+	return joined == original.replace(" ", "")
+
 func _measure_tokens(token_list: Array) -> void:
-	var chip := 18.0
+	var chip := _chip_w()
 	var max_w := _sticker_max_width()
-	var min_fs := 8 if mobile else 10
+	var text_max := max_w - chip - 11.0
+	var fs_max := STICKER_FS_MOBILE if mobile else STICKER_FS_DESKTOP
 	for t in token_list:
-		var long_token: bool = str(t.en).length() >= 18
-		t.long = long_token
-		if mobile and long_token:
-			_layout_long_token(t, chip, max_w)
-			continue
-		var fs := 10 if mobile else 12
-		var w := _sticker_width(t.en, fs, chip)
-		while w > max_w and fs > min_fs:
+		var text: String = str(t.en)
+		var fs := fs_max
+		var lines: Array = []
+		# 优先保字号：能单行就单行，否则拆两行，都不行才降 1px 重试（而不是一上来就缩字）
+		while fs >= STICKER_FS_MIN:
+			if _text_w(text, fs) <= text_max:
+				lines = [text]
+				break
+			var two := _two_line_layout(text, fs, text_max)
+			if two.size() == 2 and _lines_complete(two, text):
+				lines = two
+				break
 			fs -= 1
-			w = _sticker_width(t.en, fs, chip)
-		t.w = clampf(w, 56.0, max_w)
+		if lines.is_empty():
+			# 到下限仍排不下：退化为省略号并标记，交由测试报 FAIL（不允许再降字号）
+			fs = STICKER_FS_MIN
+			lines = [_fit_text(text, fs, text_max)]
+		lines = lines.slice(0, 2)
+		t.long = lines.size() >= 2
+		var widest := 0.0
+		for l in lines:
+			widest = maxf(widest, _text_w(str(l), fs))
 		t.fs = fs
-		t.lines = []
-		t.sticker_h = 22.0 if mobile else 26.0
-		t.label = _fit_text(t.en, fs, t.w - chip - 11.0)
+		t.lines = lines if lines.size() >= 2 else []
+		t.label = str(lines[0])
+		t.w = clampf(widest + chip + 11.0, 96.0, max_w)
+		# 贴纸高度必须随字号与行数走：fs*行数 + 12（原为写死 22/26，22px 文字会顶出白块）
+		t.sticker_h = float(fs) * float(maxi(lines.size(), 1)) + STICKER_PAD
 
 func _process(delta: float) -> void:
 	var frozen: bool = game != null and game.main != null and bool(game.main.get("test_mode"))
@@ -226,16 +238,44 @@ func _draw_badge() -> void:
 	draw_string(font_body, Vector2(r.position.x, r.position.y + (h + font_body.get_ascent(fs) - font_body.get_descent(fs)) * 0.5),
 		txt, HORIZONTAL_ALIGNMENT_CENTER, w, fs, Color(0.97, 0.94, 0.87, 0.78))
 
+func _snake_tick_t() -> float:
+	# 0→1 表示「从上一格滑向当前格」的进度。测试帧、暂停、死亡后一律返回 1.0，
+	# 保证截图基线与格子断言不受插值影响。
+	if game == null:
+		return 1.0
+	# 探针：测试可注入固定进度以截取「滑行中间态」，-1 表示不干预
+	var probe := float(game.get("interp_probe"))
+	if probe >= 0.0:
+		return clampf(probe, 0.0, 1.0)
+	if game.main != null and bool(game.main.get("test_mode")):
+		return 1.0
+	if str(game.get("state")) != "playing":
+		return 1.0
+	var iv := maxf(0.0001, float(game.step_interval))
+	return clampf(float(game.step_acc) / iv, 0.0, 1.0)
+
+func _seg_center(i: int) -> Vector2:
+	var cur := cell_center(game.body[i])
+	var prev: Array = game.get("prev_body")
+	if prev == null or i >= prev.size():
+		return cur
+	var t := _snake_tick_t()
+	if t >= 1.0:
+		return cur
+	return cell_center(prev[i]).lerp(cur, t)
+
 func _draw_snake() -> void:
 	var body: Array = game.body
 	if body.is_empty():
 		return
 	var progress: float = float(game.eaten) / maxf(1.0, float(game.chunks.size()))
-	var seg_w := 40.0 if mobile else 56.0
-	var seg_h := 32.0 if mobile else 46.0
+	# 段尺寸贴近格距（桌面格宽 95.3 / 手机 65）：间隙从 39px 收到 20px 后，
+	# 插值滑行时相邻节才连成一条，而不是三块各自平移的方块。
+	var seg_w := 46.0 if mobile else 76.0
+	var seg_h := 38.0 if mobile else 60.0
 	var palette := [Color("#ff9dbd"), Color("#9cf3d0"), Color("#ffe39a"), Color("#9fe4ff")]
 	for i in range(body.size() - 1, 0, -1):
-		var c := cell_center(body[i])
+		var c := _seg_center(i)
 		var glow_a := 0.03 + progress * 0.10
 		var glow := Rect2(c - Vector2(seg_w, seg_h) * 0.5 - Vector2(9, 9), Vector2(seg_w + 18, seg_h + 18))
 		var gsb := UI.box(Color(1, 1, 1, glow_a), int((seg_h + 18) * 0.42), Color(0, 0, 0, 0), 0, 0)
@@ -253,7 +293,7 @@ func _draw_snake() -> void:
 		if progress > 0.35:
 			draw_circle(c + Vector2(seg_w * 0.22, -seg_h * 0.16), 2.2, Color(1, 1, 1, 0.6 * progress))
 
-	var hc := cell_center(body[0])
+	var hc := _seg_center(0)
 	var rot := 0.0
 	match game.dir:
 		Vector2i.LEFT:
@@ -335,7 +375,7 @@ func _sticker_origin(t: Dictionary, base: Vector2, cake_sz: float) -> Vector2:
 	return Vector2(x2, base.y + cake_sz * 0.5 + 3.0)
 
 func _draw_sticker(t: Dictionary, base: Vector2, cake_sz: float) -> void:
-	var fs: int = t.get("fs", 10 if mobile else 12)
+	var fs: int = t.get("fs", STICKER_FS_MOBILE if mobile else STICKER_FS_DESKTOP)
 	var h := sticker_height(t)
 	var w: float = t.w
 	var pos := _sticker_origin(t, base, cake_sz)
@@ -343,32 +383,38 @@ func _draw_sticker(t: Dictionary, base: Vector2, cake_sz: float) -> void:
 	var sb := sb_sticker.duplicate()
 	sb.shadow_size = 6
 	draw_style_box(sb, view)
-	var chip_w := 18.0
-	var chip_h := h - 6.0
-	if h > 26.0:
-		chip_h = 18.0
-	var chip := Rect2(pos.x + 3, pos.y + 3, chip_w, chip_h)
+	# chip 几何：宽度与字号全部走常量，与 _measure_tokens 同源
+	var chip_w := _chip_w()
+	var chip_h := minf(26.0, h - 8.0)
+	var lines: Array = t.get("lines", [])
+	var nlines: int = 2 if lines.size() >= 2 else 1
+	var line_h := float(fs) + 2.0
+	var total_h := line_h * float(nlines) - 2.0
+	var text_top := pos.y + (h - total_h) * 0.5
+	# chip 与首行文字垂直居中对齐（原为固定 pos.y+3，两行贴纸上会悬空错位）
+	var chip_y := clampf(text_top + line_h * 0.5 - chip_h * 0.5, pos.y + 3.0, pos.y + h - chip_h - 3.0)
+	var chip := Rect2(pos.x + 3.0, chip_y, chip_w, chip_h)
 	var rolesb := UI.box(UI.role_color(t.role), 4, Color(0, 0, 0, 0), 0, 0)
 	draw_style_box(rolesb, chip)
-	var cfs := 7 if mobile else 9
+	var cfs := _chip_fs()
 	var c_asc := font_zh.get_ascent(cfs)
 	var c_desc := font_zh.get_descent(cfs)
 	draw_string(font_zh, Vector2(chip.position.x, chip.position.y + (chip.size.y + c_asc - c_desc) * 0.5),
 		t.role, HORIZONTAL_ALIGNMENT_CENTER, chip.size.x, cfs, UI.INK)
 	var asc := font_d.get_ascent(fs)
 	var desc := font_d.get_descent(fs)
-	var lines: Array = t.get("lines", [])
-	if lines.size() >= 2:
-		var line_h := float(fs) + 2.0
-		var total_h := line_h * 2.0 - 2.0
-		var first_y := pos.y + (h - total_h) * 0.5 + asc
+	# 文字起始 x 恒定（chip 槽常驻），保证两种信息态宽度一致、不产生重排
+	var text_x := chip.position.x + chip_w + 5.0
+	var text_w := w - chip_w - 11.0
+	if nlines >= 2:
+		var first_y := text_top + asc
 		for li in 2:
-			draw_string(font_d, Vector2(chip.position.x + chip_w + 5, first_y + line_h * li),
-				str(lines[li]), HORIZONTAL_ALIGNMENT_LEFT, w - chip_w - 11, fs, UI.INK)
+			draw_string(font_d, Vector2(text_x, first_y + line_h * li),
+				str(lines[li]), HORIZONTAL_ALIGNMENT_LEFT, text_w, fs, UI.INK)
 	else:
 		var base_y := pos.y + (h + asc - desc) * 0.5
 		var label: String = t.get("label", t.en)
-		draw_string(font_d, Vector2(chip.position.x + chip_w + 5, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, w - chip_w - 11, fs, UI.INK)
+		draw_string(font_d, Vector2(text_x, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, text_w, fs, UI.INK)
 
 func _star(c: Vector2, r: float, col: Color) -> void:
 	draw_line(c - Vector2(r, 0), c + Vector2(r, 0), col, 1.4)
@@ -418,9 +464,6 @@ func banner_font_size() -> int:
 
 func banner_text_width() -> float:
 	return float(_banner_metrics().get("tw", 0.0))
-
-func banner_box_width() -> float:
-	return float(_banner_metrics().get("w", 0.0))
 
 func _draw_banner() -> void:
 	if float(game.banner_t) <= 0.0:

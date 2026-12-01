@@ -277,7 +277,6 @@ func _build_wide() -> void:
 	var gap := 28.0
 	var right_w := w - left_w - gap
 	var grid_y := 92.0
-	var grid_h := content_h - grid_y - 82.0
 
 	var quote := _quote_card(left_w, 300, 23, 15)
 	quote.position = Vector2(0, grid_y)

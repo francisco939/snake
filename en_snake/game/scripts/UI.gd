@@ -4,18 +4,15 @@ class_name UI
 # ---------------------------------------------------------------- palette
 const BG := Color("#141726")
 const PANEL := Color("#232842")
-const PANEL_DARK := Color("#1b1f33")
 const CREAM := Color("#f8efdf")
 const INK := Color("#171a2b")
 const TEXT := Color("#f7f2e8")
 const MUTED := Color("#a9b0c7")
 const MUTED_DIM := Color("#8b93aa")
 const PINK := Color("#ff7aa8")
-const PINK_DEEP := Color("#f24f86")
 const MINT := Color("#6fe3b6")
 const LEMON := Color("#ffd166")
 const BLUE := Color("#61c9f5")
-const PURPLE := Color("#a78bfa")
 const ORANGE := Color("#ff9f45")
 const BORDER := Color(1, 1, 1, 0.10)
 
@@ -34,14 +31,6 @@ const ROLE_KEYS := {
 	"定": "MODIFIER",
 	"状": "ADVERBIAL",
 	"从句": "CLAUSE",
-}
-const ROLE_EN := {
-	"主": "Subject",
-	"谓": "Predicate",
-	"宾": "Object",
-	"定": "Modifier",
-	"状": "Adverbial",
-	"从句": "Clause",
 }
 
 static var _f_display: Font
@@ -63,6 +52,17 @@ static func _mk_font(names: Array, weight: int, embolden: float, spacing: int = 
 	fv.variation_embolden = embolden
 	fv.spacing_glyph = spacing
 	return fv
+
+## 布局断点判定的尺寸来源。
+## stretch=canvas_items 时逻辑视口恒为基准 1440×900，无法反映真实窗口大小，
+## 因此窄屏判定必须回落到物理窗口尺寸，否则手机布局分支永远不会触发。
+static func window_probe(fallback: Vector2) -> Vector2:
+	if DisplayServer.get_name() == "headless":
+		return fallback
+	var w := DisplayServer.window_get_size()
+	if w.x <= 0 or w.y <= 0:
+		return fallback
+	return Vector2(w)
 
 static func display_font() -> Font:
 	if _f_display == null:

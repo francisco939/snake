@@ -21,6 +21,12 @@ var resize_wait := 0.0
 var drill_level: Dictionary = {}
 var drill_source: Dictionary = {}
 var drill_idx := -1
+# 分级测试：新用户先做 3 道诊断题，按失误数决定从哪一章起步，
+# 避免已经有 B1 底子的玩家被迫重刷 20 关基础。
+var placement_active := false
+var placement_queue: Array[int] = []
+var placement_mistakes: Array[int] = []
+const PLACEMENT_SIZE := 3
 
 func _ready() -> void:
 	test_mode = OS.get_cmdline_user_args().has("--test")
@@ -28,6 +34,10 @@ func _ready() -> void:
 		progress_path = "user://test_progress.json"
 	GameSettings.load_from("user://test_settings.json" if test_mode else GameSettings.DEFAULT_PATH, test_mode)
 	_apply_cli_size()
+	_apply_stretch_base()
+	# 布局按 1440×900 硬编码，窗口过小会让 stretch 缩得比基准更小；锁住下限保证字号不被压缩
+	if not test_mode and DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_min_size(Vector2i(1280, 800))
 	_load_data()
 	_load_progress()
 	if test_mode:
@@ -35,6 +45,8 @@ func _ready() -> void:
 	backdrop = Backdrop.new()
 	add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# 根 Viewport 即 Window：canvas_items 下逻辑尺寸不变，但 size_changed 仍是物理窗口信号，
+	# 配合 _screen_matches_viewport 里的窄屏比对即可触发切换，无需二次连接。
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	if test_mode:
 		await get_tree().process_frame
@@ -117,6 +129,8 @@ func _vp() -> Vector2:
 
 # ------------------------------------------------------------------ resize
 func _on_viewport_resized() -> void:
+	# 基准分辨率必须先随窗口切换，否则窄屏会按桌面基准重排
+	_apply_stretch_base()
 	if _screen_matches_viewport():
 		return
 	resize_pending = true
@@ -130,7 +144,15 @@ func _screen_matches_viewport() -> bool:
 	if sw == null or sh == null:
 		return true
 	var vs := _vp()
-	return absf(float(sw) - vs.x) < 2.0 and absf(float(sh) - vs.y) < 2.0
+	if absf(float(sw) - vs.x) >= 2.0 or absf(float(sh) - vs.y) >= 2.0:
+		return false
+	# canvas_items 下逻辑尺寸恒定，但窄屏断点随物理窗口变化，必须一并比较，否则窄屏永远不重建
+	var have_narrow = screen.get("narrow")
+	if have_narrow != null:
+		var probe := UI.window_probe(vs)
+		var expect_narrow: bool = probe.x < 980.0 or probe.x < probe.y
+		return bool(have_narrow) == expect_narrow
+	return true
 
 func _ensure_screen_size() -> void:
 	if not _screen_matches_viewport():
@@ -181,13 +203,93 @@ func _swap(s: Control) -> void:
 		UI.fade_in(s, 0.24)
 
 func show_menu() -> void:
+	# 玩家在分级过程中从死亡面板退出时，必须清掉流程状态，否则下一局的结算会被误吞
+	placement_active = false
+	placement_queue.clear()
+	placement_mistakes.clear()
 	var s := MenuScreen.new()
 	s.setup(self, data, progress, _vp())
 	s.start_requested.connect(_on_menu_start)
 	_swap(s)
 
 func _on_menu_start(idx: int, mode: String) -> void:
+	# 新用户首局先做分级测试；已分级用户与测试模式直接进关
+	if not test_mode and not bool(progress.get("_placement_done", false)):
+		start_placement()
+		return
 	show_prep(idx, mode)
+
+# ------------------------------------------------------------------ 分级测试
+# 3 道诊断题各测一种结构：后置定语（基础）→ 定语从句 → 宾语从句。
+# 判定不看用时和分数，只看「吃错次数」——那是语序判断失败的直接信号。
+func placement_sentences() -> Array[int]:
+	var picks: Array[int] = []
+	for i in data.size():
+		if int(data[i].get("level", 1)) == 1 and str(data[i].get("tag", "")).contains("介词定语"):
+			picks.append(i)
+			break
+	for i in data.size():
+		if int(data[i].get("level", 1)) == 2 and str(data[i].get("tag", "")).contains("定语从句"):
+			picks.append(i)
+			break
+	for i in data.size():
+		if str(data[i].get("tag", "")).contains("宾语从句"):
+			picks.append(i)
+			break
+	var i2 := 0
+	while picks.size() < PLACEMENT_SIZE and i2 < data.size():
+		if not picks.has(i2):
+			picks.append(i2)
+		i2 += 1
+	return picks
+
+func start_placement() -> void:
+	placement_active = true
+	placement_queue = placement_sentences()
+	placement_mistakes.clear()
+	_next_placement()
+
+func _next_placement() -> void:
+	if placement_queue.is_empty():
+		_finish_placement()
+		return
+	show_game(placement_queue.pop_front(), "practice")
+
+func _first_index_of_level(lv: int) -> int:
+	for i in data.size():
+		if int(data[i].get("level", 1)) == lv:
+			return i
+	return 0
+
+func _finish_placement() -> void:
+	placement_active = false
+	var total := 0
+	for m in placement_mistakes:
+		total += m
+	var start_at := 0
+	var band := "入门阶段"
+	if total <= 1:
+		band = "从句阶段"
+		start_at = _first_index_of_level(2)
+	elif total <= 4:
+		band = "基础阶段"
+		start_at = _first_index_of_level(1) + 10
+		if start_at >= data.size():
+			start_at = 0
+	progress["_placement_done"] = true
+	progress["_placement_start"] = start_at
+	progress["_placement_band"] = band
+	progress["_placement_mistakes"] = total
+	_save_progress()
+	show_placement_result(start_at, band, total)
+	placement_mistakes.clear()
+
+func show_placement_result(start_at: int, band: String, total: int) -> void:
+	var s = preload("res://scripts/PlacementScreen.gd").new()
+	s.setup(self, start_at, band, total, PLACEMENT_SIZE, _vp())
+	s.start_requested.connect(func(): show_prep(start_at, "practice"))
+	s.from_start_requested.connect(func(): show_prep(0, "practice"))
+	_swap(s)
 
 func show_prep(idx: int, mode: String) -> void:
 	current_index = idx
@@ -224,6 +326,11 @@ func apply_result(result: Dictionary) -> bool:
 	return true
 
 func _on_game_finished(result: Dictionary) -> void:
+	# 分级测试期间不落进度、不进语法树，只累计失误后直接进下一题
+	if placement_active:
+		placement_mistakes.append(int(result.get("mistakes", 0)))
+		_next_placement()
+		return
 	last_result = result
 	if apply_result(result):
 		_save_progress()
@@ -378,7 +485,24 @@ func _mobile_tree_width_ok(tree, vs: Vector2) -> bool:
 			return false
 	return true
 
+func _apply_stretch_base() -> void:
+	# canvas_items 需要一个基准分辨率。桌面用 1440×900，窄屏用 390×844——
+	# 若窄屏仍用桌面基准，窄屏布局会在 1440 宽的画布上铺开，行宽/换行全部失真。
+	var win := get_window()
+	if win == null or DisplayServer.get_name() == "headless":
+		return
+	var w := DisplayServer.window_get_size()
+	if w.x <= 0 or w.y <= 0:
+		return
+	var want_narrow: bool = float(w.x) < 980.0 or float(w.x) < float(w.y)
+	var base := Vector2i(390, 844) if want_narrow else Vector2i(1440, 900)
+	if win.content_scale_size != base:
+		win.content_scale_size = base
+
 func narrow_width(vs: Vector2) -> bool:
+	# 必须与 GameScreen 的判定同源：canvas_items 下逻辑视口恒为基准尺寸，
+	# 只有物理窗口能反映真实窄屏（headless 时 window_probe 自动回落到 vs）
+	vs = UI.window_probe(vs)
 	return vs.x < 980.0 or vs.x < vs.y
 
 func _run_tests() -> void:
@@ -531,6 +655,7 @@ func _run_tests() -> void:
 	await _test_audio(vs)
 	await _test_tree_select(vs)
 	await _test_long_chunks(vs)
+	await _test_placement(vs)
 	await _test_resize(vs)
 
 	GameSettings.volume = "high"
@@ -625,7 +750,10 @@ func _test_rules(vs: Vector2) -> void:
 	g.set_dir(Vector2i.LEFT)
 	_check(g.queue.size() == 2, "input: second turn queued")
 	g.set_dir(Vector2i.DOWN)
-	_check(g.queue.size() == 2, "input: turn queue capped at 2")
+	_check(g.queue.size() == 3, "input: third turn queued (buffer depth 3)")
+	# 用 LEFT 测上限：它既不是 DOWN 的反向也不等于 last，唯一可能被拒的原因就是队列已满
+	g.set_dir(Vector2i.LEFT)
+	_check(g.queue.size() == 3, "input: turn queue capped at 3")
 
 	show_game(0, "practice")
 	await _frames(2)
@@ -962,6 +1090,87 @@ func _test_drill(vs: Vector2) -> void:
 	tree = screen as TreeScreen
 	_check(tree is TreeScreen and tree.drill_btn == null, "drill: hidden when no mistakes")
 
+func _test_placement(vs: Vector2) -> void:
+	# 新用户入口：未分级时点「开始」必须进分级，而不是直接进准备页
+	var saved_test := test_mode
+	test_mode = false
+	progress.erase("_placement_done")
+	_on_menu_start(0, "practice")
+	test_mode = saved_test
+	_check(placement_active, "placement: new user routed into placement")
+	_check(placement_queue.size() == PLACEMENT_SIZE - 1, "placement: first question auto-started")
+	show_menu()
+	await _frames(3)
+	_check(not placement_active, "placement: leaving aborts the flow")
+	_check(placement_queue.is_empty(), "placement: queue cleared on abort")
+
+	# 完整流程：三题依次结算，中途不落进度、不进语法树，第三题后自动出结果页
+	progress.erase("_placement_done")
+	start_placement()
+	await _frames(3)
+	_check(placement_queue.size() == PLACEMENT_SIZE - 1, "placement: flow starts on question 1")
+	_on_game_finished({"won": true, "mistakes": 0, "level_index": 0})
+	await _frames(2)
+	_check(placement_queue.size() == PLACEMENT_SIZE - 2, "placement: advances after question 1")
+	_on_game_finished({"won": true, "mistakes": 1, "level_index": 0})
+	await _frames(2)
+	_on_game_finished({"won": true, "mistakes": 0, "level_index": 0})
+	await _frames(3)
+	_check(bool(progress.get("_placement_done", false)), "placement: three answers finish the flow")
+	_check(not placement_active, "placement: flow inactive after third answer")
+	_check(screen != null and screen.has_method("_band_line"), "placement: result screen shown after third")
+	show_menu()
+	await _frames(2)
+
+	var picks := placement_sentences()
+	_check(picks.size() == PLACEMENT_SIZE, "placement: picks three questions")
+	_check(picks[0] != picks[1] and picks[1] != picks[2] and picks[0] != picks[2], "placement: no duplicate questions")
+	_check(str(data[picks[0]].tag).contains("介词定语"), "placement: q1 tests postpositive modifier")
+	_check(str(data[picks[1]].tag).contains("定语从句"), "placement: q2 tests relative clause")
+	_check(str(data[picks[2]].tag).contains("宾语从句"), "placement: q3 tests object clause")
+
+	# 几乎无失误 → 从句阶段，起点落在 level 2 首句
+	placement_active = true
+	placement_mistakes = [0, 0, 1]
+	_finish_placement()
+	await _frames(3)
+	_check(bool(progress.get("_placement_done", false)), "placement: completion persisted")
+	_check(str(progress.get("_placement_band", "")) == "从句阶段", "placement: clean run lands in clause band")
+	_check(int(progress.get("_placement_start", -1)) == _first_index_of_level(2), "placement: clean run starts at level 2")
+	var shown: bool = screen != null and screen.has_method("_band_line")
+	_check(shown, "placement: result screen shown")
+	if shown:
+		await _shot("23_placement_result.png")
+		screen.start_requested.emit()
+		await _frames(2)
+		_check(screen is PrepScreen, "placement: start button opens prep")
+
+	# 中等失误 → 基础阶段（level 1 后半段）
+	placement_active = true
+	placement_mistakes = [2, 1, 1]
+	_finish_placement()
+	await _frames(3)
+	_check(str(progress.get("_placement_band", "")) == "基础阶段", "placement: mid run lands in basic band")
+	_check(int(progress.get("_placement_start", 0)) == _first_index_of_level(1) + 10, "placement: mid run skips first ten levels")
+
+	# 大量失误 → 入门阶段，从第 1 关开始
+	placement_active = true
+	placement_mistakes = [3, 3, 2]
+	_finish_placement()
+	await _frames(3)
+	_check(str(progress.get("_placement_band", "")) == "入门阶段", "placement: rough run lands in intro band")
+	_check(int(progress.get("_placement_start", -1)) == 0, "placement: rough run starts at level 1")
+
+	# 分档边界必须闭合：0–1 / 2–4 / 5+，不允许某一档落空
+	_check(not placement_active, "placement: flow cleared after finish")
+	progress.erase("_placement_done")
+	progress.erase("_placement_start")
+	progress.erase("_placement_band")
+	progress.erase("_placement_mistakes")
+	placement_mistakes.clear()
+	show_menu()
+	await _frames(2)
+
 func _test_resize(vs: Vector2) -> void:
 	var original := DisplayServer.window_get_size()
 	var target := Vector2i(1440, 900) if narrow_width(vs) else Vector2i(390, 844)
@@ -978,13 +1187,18 @@ func _test_resize(vs: Vector2) -> void:
 	DisplayServer.window_set_size(target)
 	await get_tree().create_timer(0.65).timeout
 	var vs2 := _vp()
-	_check(absf(vs2.x - float(target.x)) <= 2.0 and absf(vs2.y - float(target.y)) <= 2.0, "resize: viewport follows window")
+	# 基准分辨率随窗口切换：桌面 1440×900、窄屏 390×844，再整体等比缩放
+	var ws := DisplayServer.window_get_size()
+	_check(absf(float(ws.x) - float(target.x)) <= 2.0 and absf(float(ws.y) - float(target.y)) <= 2.0, "resize: window size applied")
+	var want_narrow: bool = target.x < 980 or target.x < target.y
+	var base := Vector2(390, 844) if want_narrow else Vector2(1440, 900)
+	_check(absf(vs2.x - base.x) <= 2.0 and absf(vs2.y - base.y) <= 2.0, "resize: base resolution follows window")
 	_check(screen is GameScreen, "resize: game screen rebuilt")
 	if screen is GameScreen:
 		g = screen
 		_check(g.eaten == eaten_before and g.score == score_before, "resize: game progress preserved")
 		_check(absf(g.step_interval - interval_before) < 0.0001, "resize: speed preserved")
-		_check(g.narrow == narrow_width(vs2), "resize: layout mode matches viewport")
+		_check(g.narrow == (target.x < 980 or target.x < target.y), "resize: layout mode matches window")
 		_check(g.state == "playing", "resize: playing state restored")
 		_check(_token_rects_ok(g), "resize: stickers clean after reflow")
 		_check(_stickers_clear_cakes(g), "resize: stickers clear cakes after reflow")
@@ -1155,9 +1369,20 @@ func _test_long_chunks(vs: Vector2) -> void:
 		if int(t.idx) == pick_j:
 			token = t
 	_check(not token.is_empty(), "long: chunk token present")
+	if not narrow_width(vs):
+		# 桌面：长块必须两行完整显示。旧实现桌面永不换行，这 3 块被省略号截断
+		var dlines: Array = token.get("lines", [])
+		_check(bool(token.get("long", false)), "long: desktop token wraps")
+		_check(int(token.get("fs", 0)) >= 15, "long: desktop font not below floor")
+		_check(dlines.size() == 2, "long: desktop uses two lines")
+		var flat := " ".join(dlines)
+		_check(flat.replace(" ", "") == long_en.replace(" ", ""), "long: desktop full text kept (no ellipsis)")
+		_check(float(token.get("sticker_h", 0.0)) >= 40.0, "long: desktop sticker taller")
+		_check(_token_rects_ok(g), "long: desktop stickers do not overlap")
+		await _shot("21_long_token.png")
 	if narrow_width(vs):
 		_check(bool(token.get("long", false)), "long: token marked adaptive")
-		_check(int(token.get("fs", 99)) <= 10 and int(token.get("fs", 0)) >= 8, "long: mobile token font in range")
+		_check(int(token.get("fs", 99)) <= 16 and int(token.get("fs", 0)) >= 15, "long: mobile token font in range")
 		var lines: Array = token.get("lines", [])
 		_check(lines.size() >= 1 and lines.size() <= 2, "long: token uses at most two lines")
 		var fs: int = int(token.get("fs", 10))
@@ -1191,6 +1416,32 @@ func _test_long_chunks(vs: Vector2) -> void:
 		_check(g.board.banner_font_size() >= 7 and g.board.banner_font_size() <= 10, "long: banner font shrinks to fit")
 		_check(g.board.banner_text_width() <= g.board.size.x - 32.0 + 1.0, "long: banner text fits board")
 		await _shot("21_long_token.png")
+
+	# --- 滑行插值：逻辑仍整格推进，渲染补上 prev_body 插值，消除跳格感
+	show_game(0, "practice")
+	await _frames(2)
+	g = screen
+	g.debug_skip_countdown()
+	await _frames(1)
+	var before: Array = g.body.duplicate()
+	var head_before: Vector2i = before[0]
+	g._tick()
+	_check(g.prev_body.size() == before.size(), "motion: prev_body snapshotted at tick")
+	_check(g.prev_body[0] == head_before, "motion: prev_body holds pre-move head")
+	_check(g.body[0] != head_before, "motion: body head advanced one cell")
+	g.interp_probe = 0.5
+	g.board.queue_redraw()
+	await _frames(1)
+	var c_old: Vector2 = g.board.cell_center(head_before)
+	var c_new: Vector2 = g.board.cell_center(g.body[0])
+	var c_mid: Vector2 = g.board._seg_center(0)
+	_check(c_mid.distance_to(c_old.lerp(c_new, 0.5)) < 1.0, "motion: mid-frame interpolated between cells")
+	_check(c_mid.distance_to(c_old) > 1.0 and c_mid.distance_to(c_new) > 1.0, "motion: mid-frame not snapped to a cell")
+	await _shot("22_slide_mid.png")
+	g.interp_probe = -1.0
+	g.board.queue_redraw()
+	await _frames(1)
+	_check(g.board._seg_center(0).distance_to(c_new) < 1.0, "motion: probe off snaps back to cell center")
 
 	if narrow_width(vs):
 		show_prep(pick_i, "practice")

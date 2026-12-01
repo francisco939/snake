@@ -28,7 +28,6 @@ var preview_note: Label
 
 class TitleBlock extends Control:
 	var narrow := false
-	var line1 := "长句组块"
 	var line2 := "贪吃蛇"
 	var fs := 82
 
