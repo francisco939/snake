@@ -5,10 +5,10 @@ Run:
     --python 'd:\code\snake\en_snake\blender\render_mockup_assets.py'
 
 Outputs:
-  en_snake/assets/snake_head.png
-  en_snake/assets/cupcake_pink.png
-  en_snake/assets/cupcake_mint.png
-  en_snake/assets/cupcake_lemon.png
+  en_snake/game/assets/snake_head.png
+  en_snake/game/assets/cupcake_pink.png
+  en_snake/game/assets/cupcake_mint.png
+  en_snake/game/assets/cupcake_lemon.png
 """
 
 import bpy
@@ -19,7 +19,7 @@ from mathutils import Vector
 
 ROOT = r"d:\code\snake"
 BLEND = os.path.join(ROOT, "snake_game.blend")
-OUT = os.path.join(ROOT, "en_snake", "assets")
+OUT = os.path.join(ROOT, "en_snake", "game", "assets")
 os.makedirs(OUT, exist_ok=True)
 
 RES = 768
