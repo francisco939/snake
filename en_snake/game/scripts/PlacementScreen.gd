@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/ScreenBase.gd"
 class_name PlacementScreen
 
 # 分级测试结果页。新用户首次进入时做完 3 道诊断题，这里告诉他被分到哪一阶段，
@@ -7,25 +7,17 @@ class_name PlacementScreen
 signal start_requested
 signal from_start_requested
 
-var main: Node
 var start_at := 0
 var band := ""
 var mistakes := 0
 var questions := 3
-var vw := 1440.0
-var vh := 900.0
-var narrow := false
 
-func setup(main_ref: Node, start_idx: int, band_name: String, mst: int, qn: int, viewport_size: Vector2) -> void:
-	main = main_ref
+func setup(start_idx: int, band_name: String, mst: int, qn: int, viewport_size: Vector2) -> void:
 	start_at = start_idx
 	band = band_name
 	mistakes = mst
 	questions = qn
-	vw = viewport_size.x
-	vh = viewport_size.y
-	narrow = vw < 980.0 or vw < vh
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	setup_viewport(viewport_size)
 	_build()
 
 func _band_line() -> String:

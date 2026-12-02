@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/ScreenBase.gd"
 class_name TreeScreen
 
 signal next_requested
@@ -6,13 +6,9 @@ signal retry_requested
 signal menu_requested
 signal drill_requested
 
-var main: Node
 var result: Dictionary = {}
 var level: Dictionary = {}
 var chunks: Array = []
-var vw := 1440.0
-var vh := 900.0
-var narrow := false
 var node_rects: Array = []
 var card_refs: Array = []
 var tree_size := Vector2.ZERO
@@ -53,15 +49,11 @@ class TreeLines extends Control:
 			draw_line(a + dir * t, a + dir * t2, Color(1, 1, 1, 0.22), 1.4, true)
 			t += 8.0
 
-func setup(main_ref: Node, res: Dictionary, lv: Dictionary, viewport_size: Vector2) -> void:
-	main = main_ref
+func setup(res: Dictionary, lv: Dictionary, viewport_size: Vector2) -> void:
 	result = res
 	level = lv
 	chunks = lv.chunks
-	vw = viewport_size.x
-	vh = viewport_size.y
-	narrow = vw < 980.0 or vw < vh
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	setup_viewport(viewport_size)
 	_build()
 
 func _stars() -> int:

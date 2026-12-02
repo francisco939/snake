@@ -1,14 +1,10 @@
-extends Control
+extends "res://scripts/ScreenBase.gd"
 class_name MenuScreen
 
 signal start_requested(level_index: int, mode: String)
 
-var main: Node
 var data: Array = []
 var progress: Dictionary = {}
-var vw := 1440.0
-var vh := 900.0
-var narrow := false
 var mode := "practice"
 var selected := 0
 var cards: Array = []
@@ -54,14 +50,11 @@ class PreviewGrid extends Control:
 			draw_line(Vector2(inset, y), Vector2(size.x - inset, y), col, 1.0)
 			y += step
 
-func setup(main_ref: Node, all_data: Array, prog: Dictionary, viewport_size: Vector2) -> void:
-	main = main_ref
-	data = all_data
-	progress = prog
-	vw = viewport_size.x
-	vh = viewport_size.y
-	narrow = vw < 980.0 or vw < vh
-	mouse_filter = Control.MOUSE_FILTER_STOP
+func setup(ctx, viewport_size: Vector2) -> void:
+	context = ctx
+	data = ctx.data
+	progress = ctx.progress
+	setup_viewport(viewport_size)
 	_build()
 
 func _build() -> void:
@@ -713,8 +706,8 @@ func _show_onboarding() -> void:
 
 func _dismiss_onboarding() -> void:
 	progress["_onboarded"] = true
-	if main and main.has_method("_save_progress"):
-		main._save_progress()
+	if context and context.save_progress.is_valid():
+		context.save_progress.call()
 	if onboarding_layer and is_instance_valid(onboarding_layer):
 		onboarding_layer.queue_free()
 	onboarding_layer = null

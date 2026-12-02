@@ -1,30 +1,22 @@
-extends Control
+extends "res://scripts/ScreenBase.gd"
 class_name PrepScreen
 
 signal begin_requested
 signal back_requested
 
-var main: Node
 var level_index := 0
 var mode := "practice"
 var level: Dictionary = {}
-var vw := 1440.0
-var vh := 900.0
-var narrow := false
 var zh_layer: Control
 var chunk_rows: Array = []
 var chunk_refs: Array = []
 var primary_btn: Button
 
-func setup(main_ref: Node, idx: int, m: String, lv: Dictionary, viewport_size: Vector2) -> void:
-	main = main_ref
+func setup(idx: int, m: String, lv: Dictionary, viewport_size: Vector2) -> void:
 	level_index = idx
 	mode = m
 	level = lv
-	vw = viewport_size.x
-	vh = viewport_size.y
-	narrow = vw < 980.0 or vw < vh
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	setup_viewport(viewport_size)
 	_build()
 
 func _build() -> void:

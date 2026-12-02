@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/ScreenBase.gd"
 class_name GameScreen
 
 signal finished(result: Dictionary)
@@ -11,14 +11,11 @@ const SPEED_MULT := 0.87
 const STEP_FLOOR := 0.12
 const LIVES_MAX := 3
 
-var main: Node
+var test_mode := false
 var level_index := 0
 var level_total := 1
 var mode := "practice"
 var level: Dictionary = {}
-var narrow := false
-var vw := 1440.0
-var vh := 900.0
 
 var chunks: Array = []
 var count := 0
@@ -89,25 +86,17 @@ var _audio_vol := 999.0
 var drill_complete := false
 var drill_tree_btn: Button
 
-func setup(main_ref: Node, idx: int, m: String, lv: Dictionary, viewport_size: Vector2) -> void:
-	main = main_ref
+func setup(ctx, idx: int, m: String, lv: Dictionary, viewport_size: Vector2) -> void:
+	context = ctx
+	test_mode = ctx.test_mode
 	level_index = idx
 	mode = m
 	level = lv
 	chunks = lv.chunks
 	count = chunks.size()
 	hint_mode = "guided" if m == "drill" else GameSettings.hint
-	level_total = 1
-	if main != null:
-		var all = main.get("data")
-		if all is Array:
-			level_total = maxi(1, all.size())
-	vw = viewport_size.x
-	vh = viewport_size.y
-	# 窄屏断点按真实窗口判定；canvas_items 下 viewport 恒为 1440×900，直接用它会导致手机分支永不命中
-	var probe := UI.window_probe(Vector2(vw, vh))
-	narrow = probe.x < 980.0 or probe.x < probe.y
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	level_total = maxi(1, ctx.data.size())
+	setup_viewport(viewport_size)
 	_init_audio()
 	_build_ui()
 	_place_tokens()
@@ -609,7 +598,7 @@ func _refresh_side() -> void:
 # ------------------------------------------------------------------ loop
 func _process(delta: float) -> void:
 	time += delta
-	var frozen: bool = main != null and bool(main.get("test_mode"))
+	var frozen := test_mode
 	if absf(GameSettings.volume_db() - _audio_vol) > 0.01:
 		_apply_audio_volume()
 	if hint_timer > 0.0:
@@ -637,7 +626,7 @@ func _process(delta: float) -> void:
 			invuln -= delta
 		if stun > 0.0:
 			stun -= delta
-		elif not (main and main.test_mode):
+		elif not test_mode:
 			step_acc += delta
 			var guard := 0
 			while step_acc >= step_interval and state == "playing" and guard < 4:
@@ -742,10 +731,10 @@ func _win() -> void:
 	if mode == "drill":
 		_finish_drill()
 		return
-	_finish_after(0.18 if main and main.test_mode else 1.0)
+	_finish_after(0.18 if test_mode else 1.0)
 
 func _finish_drill() -> void:
-	await get_tree().create_timer(0.18 if main and main.test_mode else 0.9).timeout
+	await get_tree().create_timer(0.18 if test_mode else 0.9).timeout
 	if is_instance_valid(self) and state == "won":
 		_show_drill_done()
 
@@ -955,7 +944,7 @@ func restore(s: Dictionary) -> void:
 		if mode == "drill":
 			_show_drill_done()
 		else:
-			_finish_after(0.4 if main and main.test_mode else 1.0)
+			_finish_after(0.4 if test_mode else 1.0)
 
 # ------------------------------------------------------------------ input
 func set_dir(d: Vector2i) -> void:
@@ -988,10 +977,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			retry_requested.emit()
 
 # ------------------------------------------------------------------ test hooks
-func start(level_index_ := 0, m := "practice") -> void:
-	if main:
-		main.show_game(int(level_index_), str(m))
-
 func wrong() -> void:
 	debug_wrong()
 

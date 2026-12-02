@@ -193,7 +193,7 @@ func _measure_tokens(token_list: Array) -> void:
 		t.sticker_h = float(fs) * float(maxi(lines.size(), 1)) + STICKER_PAD
 
 func _process(delta: float) -> void:
-	var frozen: bool = game != null and game.main != null and bool(game.main.get("test_mode"))
+	var frozen: bool = game != null and bool(game.get("test_mode"))
 	if not frozen:
 		time += delta
 	queue_redraw()
@@ -247,7 +247,7 @@ func _snake_tick_t() -> float:
 	var probe := float(game.get("interp_probe"))
 	if probe >= 0.0:
 		return clampf(probe, 0.0, 1.0)
-	if game.main != null and bool(game.main.get("test_mode")):
+	if bool(game.get("test_mode")):
 		return 1.0
 	if str(game.get("state")) != "playing":
 		return 1.0

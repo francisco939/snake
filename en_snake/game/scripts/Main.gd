@@ -1,5 +1,6 @@
 extends Control
 
+const ScreenContext := preload("res://scripts/ScreenContext.gd")
 const PROGRESS_PATH := "user://sentence_snake_progress.json"
 const RESIZE_DEBOUNCE := 0.18
 
@@ -175,6 +176,14 @@ func _reflow(vs: Vector2) -> void:
 			screen.restore(snap)
 
 # ------------------------------------------------------------------ routing
+func _context() -> ScreenContext:
+	var c := ScreenContext.new()
+	c.data = data
+	c.progress = progress
+	c.test_mode = test_mode
+	c.save_progress = _save_progress
+	return c
+
 func _swap(s: Control) -> void:
 	if screen and is_instance_valid(screen):
 		screen.queue_free()
@@ -190,7 +199,7 @@ func show_menu() -> void:
 	placement_queue.clear()
 	placement_mistakes.clear()
 	var s := MenuScreen.new()
-	s.setup(self, data, progress, _vp())
+	s.setup(_context(), _vp())
 	s.start_requested.connect(_on_menu_start)
 	_swap(s)
 
@@ -268,7 +277,7 @@ func _finish_placement() -> void:
 
 func show_placement_result(start_at: int, band: String, total: int) -> void:
 	var s = preload("res://scripts/PlacementScreen.gd").new()
-	s.setup(self, start_at, band, total, PLACEMENT_SIZE, _vp())
+	s.setup(start_at, band, total, PLACEMENT_SIZE, _vp())
 	s.start_requested.connect(func(): show_prep(start_at, "practice"))
 	s.from_start_requested.connect(func(): show_prep(0, "practice"))
 	_swap(s)
@@ -277,7 +286,7 @@ func show_prep(idx: int, mode: String) -> void:
 	current_index = idx
 	current_mode = mode
 	var s := PrepScreen.new()
-	s.setup(self, idx, mode, data[idx], _vp())
+	s.setup(idx, mode, data[idx], _vp())
 	s.begin_requested.connect(func(): show_game(idx, mode))
 	s.back_requested.connect(show_menu)
 	_swap(s)
@@ -286,7 +295,7 @@ func show_game(idx: int, mode: String) -> void:
 	current_index = idx
 	current_mode = mode
 	var s := GameScreen.new()
-	s.setup(self, idx, mode, data[idx], _vp())
+	s.setup(_context(), idx, mode, data[idx], _vp())
 	s.finished.connect(_on_game_finished)
 	s.retry_requested.connect(func(): show_game(idx, mode))
 	s.exit_requested.connect(show_menu)
@@ -322,7 +331,7 @@ func show_tree(result: Dictionary) -> void:
 	result["total"] = data.size()
 	var idx: int = int(result.get("level_index", 0))
 	var s := TreeScreen.new()
-	s.setup(self, result, data[idx], _vp())
+	s.setup(result, data[idx], _vp())
 	s.next_requested.connect(func(): _on_tree_next(idx, result))
 	s.retry_requested.connect(func(): show_prep(idx, str(result.get("mode", "practice"))))
 	s.drill_requested.connect(func(): show_drill(idx, result))
@@ -363,7 +372,7 @@ func show_drill(idx: int, source: Dictionary) -> void:
 
 func _open_drill(snap: Dictionary = {}) -> void:
 	var s := GameScreen.new()
-	s.setup(self, drill_idx, "drill", drill_level, _vp())
+	s.setup(_context(), drill_idx, "drill", drill_level, _vp())
 	s.tree_requested.connect(func(): show_tree(drill_source))
 	s.retry_requested.connect(func(): _open_drill())
 	s.exit_requested.connect(show_menu)
