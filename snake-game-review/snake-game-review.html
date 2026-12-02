@@ -198,14 +198,14 @@ sup a:hover { text-decoration: underline; }
   <div class="verdict">
     总体评价：一个 <mark class="key">核心闭环完整、学习路径清晰、工程化程度已接近可维护产品</mark> 的教育类小游戏。
     v1.0 报告提出的 <mark class="key">4 个 P1 + 6 个 P2 问题已全部解决或转化为明确后续事项</mark>：内容扩至 55 句、设置页与难度递进上线、错块重练形成学习闭环、首玩引导与提示三档补齐、音频与语法树交互落地，并新增本地测试脚本、截图基线视觉回归与 GitHub Actions 流水线。<br>
-    综合评分 <span class="score">8.4 / 10</span> —— 双端自动化断言 <mark class="key">1438 项全绿</mark>、视觉回归 <mark class="key">50/50 零差异</mark>。与产品化的主要差距：内容生产未自动化、无成就与统计、云端 CI 稳定性待验证。
+    综合评分 <span class="score">8.4 / 10</span> —— 双端自动化断言 <mark class="key">1440 项全绿</mark>、视觉回归 <mark class="key">50/50 零差异</mark>。与产品化的主要差距：内容生产未自动化、无成就与统计、云端 CI 稳定性待验证。
   </div>
 
   <div class="metric-grid">
     <div class="metric"><div class="v">55</div><div class="k">内置句子关卡（难度/主题分组）</div></div>
     <div class="metric"><div class="v">2</div><div class="k">游戏模式：练习 / 挑战（难度递进）</div></div>
-    <div class="metric"><div class="v mint">1438</div><div class="k">自动化断言（685 桌面 + 753 手机，全绿）</div></div>
-    <div class="metric"><div class="v mint">5.9k</div><div class="k">GDScript 代码行（12 个脚本）</div></div>
+    <div class="metric"><div class="v mint">1440</div><div class="k">自动化断言（686 桌面 + 754 手机，全绿）</div></div>
+    <div class="metric"><div class="v mint">5.4k</div><div class="k">GDScript 代码行（14 个脚本）</div></div>
     <div class="metric"><div class="v">6</div><div class="k">屏幕流程：菜单 / 分级 / 准备 / 游戏 / 语法树 / 设置</div></div>
     <div class="metric"><div class="v">50</div><div class="k">视觉回归截图基线（双分辨率）</div></div>
   </div>
@@ -236,7 +236,7 @@ flowchart LR
   </figure>
 
   <h3>2.2 工程化与测试：超出原型水准</h3>
-  <p>命令行驱动的自动化测试（<span style="font-family:'DMMono',monospace">--test --size=…</span>）覆盖 <mark class="key">55 句 × 双分辨率</mark> 的布局检查（贴纸/蛋糕尺寸、棋盘内、互不重叠）、输入规则、暂停冻结、死亡与扣命、三星阈值、提示档位、难度提速、进度合并、设置持久化、真实窗口 resize 重建等，共 <mark class="key">1438 项断言全绿</mark>。新增本地一键测试脚本（run_tests.ps1）与截图基线视觉回归（System.Drawing 容差比对，50 张基线全部零差异）；测试入口已独立为 test_main.tscn，与生产 Main.gd 解耦。</p>
+  <p>命令行驱动的自动化测试（<span style="font-family:'DMMono',monospace">--test --size=…</span>）覆盖 <mark class="key">55 句 × 双分辨率</mark> 的布局检查（贴纸/蛋糕尺寸、棋盘内、互不重叠）、输入规则、暂停冻结、死亡与扣命、三星阈值、提示档位、难度提速、进度合并、设置持久化、真实窗口 resize 重建等，共 <mark class="key">1440 项断言全绿</mark>。新增本地一键测试脚本（run_tests.ps1）与截图基线视觉回归（System.Drawing 容差比对，50 张基线全部零差异）；测试入口已独立为 test_main.tscn，与生产 Main.gd 解耦。</p>
   <div class="callout">
     测试密度与基线管理已达到「可维护项目」水准。GitHub Actions 已配置双分辨率测试流水线；首次运行与稳定性待验证，视觉回归比对仍依赖 Windows 本地脚本，见 <strong>第四章 R3</strong>。
   </div>
@@ -399,11 +399,11 @@ flowchart LR
     <h2>Sources</h2>
     <ol>
       <li id="cite-1">
-        <span class="src-title">《长句组块贪吃蛇》项目源码与数据，d:\code\snake\en_snake\game（Godot 4.7.2，12 个 GDScript 共 5855 行；55 句数据）。</span>
+        <span class="src-title">《长句组块贪吃蛇》项目源码与数据，d:\code\snake\en_snake\game（Godot 4.7.2，14 个 GDScript 共 5423 行；55 句数据）。</span>
         <span class="src-url">本地项目 · 2026-12-02 实机走查</span>
       </li>
       <li id="cite-2">
-        <span class="src-title">自动化测试日志：桌面 1440×900 共 685 项断言全通过，手机 390×844 共 753 项断言全通过（game_shots/*/test_log.txt）。</span>
+        <span class="src-title">自动化测试日志：桌面 1440×900 共 686 项断言全通过，手机 390×844 共 754 项断言全通过（game_shots/*/test_log.txt）。</span>
         <span class="src-url">本地项目 · 2026-12-02 运行</span>
       </li>
       <li id="cite-3">
