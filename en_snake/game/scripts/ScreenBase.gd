@@ -14,7 +14,5 @@ var narrow := false
 func setup_viewport(viewport_size: Vector2) -> void:
 	vw = viewport_size.x
 	vh = viewport_size.y
-	# 窄屏断点按真实窗口判定；canvas_items 下逻辑视口可能恒为基准尺寸
-	var probe := UI.window_probe(viewport_size)
-	narrow = probe.x < 980.0 or probe.x < probe.y
+	narrow = UI.is_narrow(viewport_size)
 	mouse_filter = Control.MOUSE_FILTER_STOP

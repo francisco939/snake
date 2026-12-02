@@ -249,7 +249,7 @@ func _snake_tick_t() -> float:
 		return clampf(probe, 0.0, 1.0)
 	if bool(game.get("test_mode")):
 		return 1.0
-	if str(game.get("state")) != "playing":
+	if int(game.get("state")) != GameScreen.State.PLAYING:
 		return 1.0
 	var iv := maxf(0.0001, float(game.step_interval))
 	return clampf(float(game.step_acc) / iv, 0.0, 1.0)
@@ -343,7 +343,7 @@ func _draw_tokens() -> void:
 		draw_texture_rect(tex, Rect2(cake_pos - Vector2(cake_sz, cake_sz) * 0.5, Vector2(cake_sz, cake_sz)), false)
 
 		_draw_sticker(t, base, cake_sz)
-		if int(t.idx) == int(game.expected) and game.state == "playing" and game.next_visible():
+		if int(t.idx) == int(game.expected) and game.state == GameScreen.State.PLAYING and game.next_visible():
 			var tag_w := 38.0 if mobile else 40.0
 			var tag_h := 16.0 if mobile else 18.0
 			var tag_y := base.y - cake_sz * 0.5 - tag_h - 4.0
@@ -506,7 +506,7 @@ func _draw_great() -> void:
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 func _draw_countdown() -> void:
-	if game.state != "countdown":
+	if game.state != GameScreen.State.COUNTDOWN:
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.08, 0.14, 0.48))
 	var n := int(ceil(float(game.countdown)))

@@ -64,6 +64,11 @@ static func window_probe(fallback: Vector2) -> Vector2:
 		return fallback
 	return Vector2(w)
 
+## 全项目唯一的窄屏断点：物理窗口宽 < 980 或竖屏即走手机布局。
+static func is_narrow(fallback: Vector2) -> bool:
+	var probe := window_probe(fallback)
+	return probe.x < 980.0 or probe.x < probe.y
+
 static func display_font() -> Font:
 	if _f_display == null:
 		_f_display = _mk_font(["Segoe UI", "Arial", "Microsoft YaHei", "Noto Sans SC"], 800, 0.32)

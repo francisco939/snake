@@ -160,11 +160,11 @@ func _run_tests() -> void:
 	await _frames(2)
 	_check(screen is GameScreen, "screen: game after prep")
 	var game = screen
-	_check(game.state == "countdown", "game: starts with countdown")
+	_check(game.state == GameScreen.State.COUNTDOWN, "game: starts with countdown")
 	_check(game.tokens.size() == first_count, "game: %d food tokens" % first_count)
 	game.debug_skip_countdown()
 	await _frames(2)
-	_check(game.state == "playing", "game: countdown can finish")
+	_check(game.state == GameScreen.State.PLAYING, "game: countdown can finish")
 	_check(_token_rects_ok(game), "game: food stickers/cakes do not overlap")
 	var boxes: Array = game.board.token_boxes()
 	var boxes_inside := true
@@ -189,10 +189,10 @@ func _run_tests() -> void:
 	await _shot("4_game_mid.png")
 
 	game.debug_pause()
-	_check(game.state == "paused", "game: pause works")
+	_check(game.state == GameScreen.State.PAUSED, "game: pause works")
 	await _shot("5_pause.png")
 	game.debug_pause()
-	_check(game.state == "playing", "game: resume works")
+	_check(game.state == GameScreen.State.PLAYING, "game: resume works")
 
 	for i in first_count - 3:
 		game.debug_eat_next()
@@ -227,7 +227,7 @@ func _run_tests() -> void:
 	game.debug_wrong()
 	game.debug_wrong()
 	_check(game.lives == 0, "challenge: 3 wrong eats empty lives")
-	_check(game.state == "dead", "challenge: game over after lives gone")
+	_check(game.state == GameScreen.State.DEAD, "challenge: game over after lives gone")
 	await _shot("7_challenge_dead.png")
 
 	show_menu()
@@ -243,7 +243,7 @@ func _run_tests() -> void:
 	game.debug_skip_countdown()
 	await _frames(1)
 	game.debug_wall()
-	_check(game.state == "dead", "game: wall collision ends the run")
+	_check(game.state == GameScreen.State.DEAD, "game: wall collision ends the run")
 	await _shot("8_wall_dead.png")
 
 	show_menu()
@@ -379,10 +379,10 @@ func _test_rules(vs: Vector2) -> void:
 	await get_tree().create_timer(0.2).timeout
 	_check(absf(g.elapsed - t0) < 0.001, "pause: timer frozen while paused")
 	g.debug_pause()
-	_check(g.state == "playing", "pause: resume returns to playing")
+	_check(g.state == GameScreen.State.PLAYING, "pause: resume returns to playing")
 
 	g.debug_self_hit()
-	_check(g.state == "dead" and g.dead_reason == "撞到自己了", "rules: self collision ends the run")
+	_check(g.state == GameScreen.State.DEAD and g.dead_reason == "撞到自己了", "rules: self collision ends the run")
 
 	show_game(0, "challenge")
 	await _frames(2)
@@ -390,12 +390,12 @@ func _test_rules(vs: Vector2) -> void:
 	g.debug_skip_countdown()
 	await _frames(1)
 	g.debug_wrong()
-	_check(g.lives == 2 and g.state == "playing", "challenge: one mistake costs exactly 1 life")
+	_check(g.lives == 2 and g.state == GameScreen.State.PLAYING, "challenge: one mistake costs exactly 1 life")
 	g.debug_eat_next()
 	_check(g.lives == 2 and g.eaten == 1, "challenge: correct eat keeps lives")
 	g.debug_wrong()
 	g.debug_wrong()
-	_check(g.lives == 0 and g.state == "dead", "challenge: lives empty ends the run")
+	_check(g.lives == 0 and g.state == GameScreen.State.DEAD, "challenge: lives empty ends the run")
 
 	GameSettings.hint = "recall"
 	var r0: Dictionary = await _win_run(six, "practice", 0)
@@ -681,11 +681,11 @@ func _test_drill(vs: Vector2) -> void:
 			g.debug_skip_countdown()
 			await _frames(1)
 			g.debug_wrong()
-			_check(g.lives == GameScreen.LIVES_MAX and g.state == "playing", "drill: mistakes cost no life")
+			_check(g.lives == GameScreen.LIVES_MAX and g.state == GameScreen.State.PLAYING, "drill: mistakes cost no life")
 			for i in g.count:
 				g.debug_eat_next()
 			await get_tree().create_timer(0.45).timeout
-			_check(g.state == "won" and g.drill_complete and g.drill_tree_btn != null, "drill: completion overlay")
+			_check(g.state == GameScreen.State.WON and g.drill_complete and g.drill_tree_btn != null, "drill: completion overlay")
 			await _shot("11_drill_done.png")
 			if g.drill_tree_btn != null:
 				g.drill_tree_btn.pressed.emit()
@@ -796,7 +796,7 @@ func _test_resize(vs: Vector2) -> void:
 	# 基准分辨率随窗口切换：桌面 1440×900、窄屏 390×844，再整体等比缩放
 	var ws := DisplayServer.window_get_size()
 	_check(absf(float(ws.x) - float(target.x)) <= 2.0 and absf(float(ws.y) - float(target.y)) <= 2.0, "resize: window size applied")
-	var want_narrow: bool = target.x < 980 or target.x < target.y
+	var want_narrow := UI.is_narrow(Vector2(target))
 	var base := Vector2(390, 844) if want_narrow else Vector2(1440, 900)
 	_check(absf(vs2.x - base.x) <= 2.0 and absf(vs2.y - base.y) <= 2.0, "resize: base resolution follows window")
 	_check(screen is GameScreen, "resize: game screen rebuilt")
@@ -804,8 +804,8 @@ func _test_resize(vs: Vector2) -> void:
 		g = screen
 		_check(g.eaten == eaten_before and g.score == score_before, "resize: game progress preserved")
 		_check(absf(g.step_interval - interval_before) < 0.0001, "resize: speed preserved")
-		_check(g.narrow == (target.x < 980 or target.x < target.y), "resize: layout mode matches window")
-		_check(g.state == "playing", "resize: playing state restored")
+		_check(g.narrow == UI.is_narrow(Vector2(target)), "resize: layout mode matches window")
+		_check(g.state == GameScreen.State.PLAYING, "resize: playing state restored")
 		_check(_token_rects_ok(g), "resize: stickers clean after reflow")
 		_check(_stickers_clear_cakes(g), "resize: stickers clear cakes after reflow")
 		var boxes: Array = g.board.token_boxes()

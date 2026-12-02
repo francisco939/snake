@@ -11,6 +11,8 @@ const SPEED_MULT := 0.87
 const STEP_FLOOR := 0.12
 const LIVES_MAX := 3
 
+enum State { COUNTDOWN, PLAYING, PAUSED, DEAD, WON }
+
 var test_mode := false
 var level_index := 0
 var level_total := 1
@@ -30,7 +32,7 @@ var hint_mode := "guided"
 var hints := 0
 var hint_timer := 0.0
 var hint_btn: Button
-var state := "countdown"
+var state := State.COUNTDOWN
 var dead_reason := ""
 var countdown := 3.0
 var last_count := 4
@@ -130,7 +132,7 @@ func next_visible() -> bool:
 func _use_hint() -> void:
 	if hint_mode == "guided" or eaten >= count:
 		return
-	if state != "playing" and state != "countdown":
+	if state != State.PLAYING and state != State.COUNTDOWN:
 		return
 	hints += 1
 	hint_timer = 3.0
@@ -315,7 +317,7 @@ func _place_tokens() -> void:
 	board.configure(cols, rows, narrow, tokens)
 
 func _reset_round() -> void:
-	state = "countdown"
+	state = State.COUNTDOWN
 	dead_reason = ""
 	countdown = 3.0
 	last_count = 4
@@ -505,7 +507,7 @@ func _refresh_hud() -> void:
 	mode_label.text = mode_title()
 	for i in dots.size():
 		var on := i < eaten
-		var cur := i == eaten and state != "won"
+		var cur := i == eaten and state != State.WON
 		var col := UI.LEMON if on else (Color(1, 0.82, 0.4, 0.55) if cur else Color(1, 1, 1, 0.14))
 		dots[i].add_theme_stylebox_override("panel", UI.box(col, 4, Color(0, 0, 0, 0), 0, 0))
 
@@ -608,18 +610,18 @@ func _process(delta: float) -> void:
 			_refresh_side()
 			if board:
 				board.queue_redraw()
-	if state == "countdown":
+	if state == State.COUNTDOWN:
 		countdown -= delta
 		var ci := int(ceil(countdown))
 		if ci != last_count and ci >= 1:
 			last_count = ci
 			audio_tick.play()
 		if countdown <= 0.0:
-			state = "playing"
+			state = State.PLAYING
 			step_acc = 0.0
 			audio_ok.play()
 			_refresh_hud()
-	elif state == "playing":
+	elif state == State.PLAYING:
 		elapsed += delta
 		timer_label.text = UI.mmss(elapsed)
 		if invuln > 0.0:
@@ -629,7 +631,7 @@ func _process(delta: float) -> void:
 		elif not test_mode:
 			step_acc += delta
 			var guard := 0
-			while step_acc >= step_interval and state == "playing" and guard < 4:
+			while step_acc >= step_interval and state == State.PLAYING and guard < 4:
 				step_acc -= step_interval
 				_tick()
 				guard += 1
@@ -653,7 +655,7 @@ func _process(delta: float) -> void:
 		board.position = board_home
 
 func _tick() -> void:
-	if state != "playing":
+	if state != State.PLAYING:
 		return
 	# 移动前快照：渲染层据此把「整格瞬移」插值成「连续滑行」。
 	# 死亡 / 吃错弹回两条分支里 body 最终与快照一致，插值自然退化为静止。
@@ -723,7 +725,7 @@ func _wrong(t: Dictionary) -> void:
 		_die("没有生命了")
 
 func _win() -> void:
-	state = "won"
+	state = State.WON
 	audio_win.play()
 	great_t = 1.2
 	great_sub = "整句完成 · +%d 分" % score
@@ -735,7 +737,7 @@ func _win() -> void:
 
 func _finish_drill() -> void:
 	await get_tree().create_timer(0.18 if test_mode else 0.9).timeout
-	if is_instance_valid(self) and state == "won":
+	if is_instance_valid(self) and state == State.WON:
 		_show_drill_done()
 
 func _show_drill_done() -> void:
@@ -780,13 +782,13 @@ func _result_dict() -> Dictionary:
 
 func _finish_after(delay: float) -> void:
 	await get_tree().create_timer(delay).timeout
-	if is_instance_valid(self) and state == "won":
+	if is_instance_valid(self) and state == State.WON:
 		finished.emit(_result_dict())
 
 func _die(reason: String) -> void:
-	if state == "dead":
+	if state == State.DEAD:
 		return
-	state = "dead"
+	state = State.DEAD
 	dead_reason = reason
 	shake_amt = 0.8
 	audio_bad.play()
@@ -827,17 +829,17 @@ func _overlay_base(title: String, sub: String, pw := 400.0, ph := 330.0) -> VBox
 	return col
 
 func _toggle_pause() -> void:
-	if state == "playing":
-		state = "paused"
+	if state == State.PLAYING:
+		state = State.PAUSED
 		_open_pause_overlay()
-	elif state == "paused":
-		state = "playing"
+	elif state == State.PAUSED:
+		state = State.PLAYING
 		_clear_overlay()
 
 func _open_pause_overlay() -> void:
 	var col := _overlay_base("暂停", "已吃 %d / %d · 得分 %s" % [eaten, count, UI.thousands(score)])
 	var cont := UI.primary_button("继续游戏", 240, 48, 15)
-	cont.pressed.connect(func(): state = "playing"; _clear_overlay())
+	cont.pressed.connect(func(): state = State.PLAYING; _clear_overlay())
 	col.add_child(cont)
 	var again := UI.ghost_button("重新开始", 240, 44, 13)
 	again.pressed.connect(func(): retry_requested.emit())
@@ -892,7 +894,7 @@ func snapshot() -> Dictionary:
 func restore(s: Dictionary) -> void:
 	if s.is_empty():
 		return
-	state = str(s.get("state", "playing"))
+	state = int(s.get("state", State.PLAYING))
 	countdown = float(s.get("countdown", 0.0))
 	last_count = int(s.get("last_count", 4))
 	elapsed = float(s.get("elapsed", 0.0))
@@ -936,11 +938,11 @@ func restore(s: Dictionary) -> void:
 		queue.clear()
 	timer_label.text = UI.mmss(elapsed)
 	_refresh_all()
-	if state == "dead":
+	if state == State.DEAD:
 		_show_dead(dead_reason if dead_reason != "" else "游戏结束")
-	elif state == "paused":
+	elif state == State.PAUSED:
 		_open_pause_overlay()
-	elif state == "won":
+	elif state == State.WON:
 		if mode == "drill":
 			_show_drill_done()
 		else:
@@ -948,7 +950,7 @@ func restore(s: Dictionary) -> void:
 
 # ------------------------------------------------------------------ input
 func set_dir(d: Vector2i) -> void:
-	if state != "playing" and state != "countdown":
+	if state != State.PLAYING and state != State.COUNTDOWN:
 		return
 	# 输入预排深度：格子移动每步只能转一次，深度不够时「提前打方向的连招」会被吞掉，
 	# 表现为手感发滞。3 是「连转两下 + 一闪」的上限，再深会让错误输入无法及时纠正。
@@ -981,14 +983,14 @@ func wrong() -> void:
 	debug_wrong()
 
 func debug_skip_countdown() -> void:
-	if state == "countdown":
+	if state == State.COUNTDOWN:
 		countdown = 0.0
-		state = "playing"
+		state = State.PLAYING
 		step_acc = 0.0
 		_refresh_hud()
 
 func debug_eat_next() -> bool:
-	if eaten >= count or state != "playing":
+	if eaten >= count or state != State.PLAYING:
 		return false
 	var t: Dictionary = tokens[eaten]
 	if not bool(t.alive):
@@ -1043,7 +1045,7 @@ func _debug_path(from: Vector2i, to: Vector2i) -> Array:
 	return path
 
 func debug_wrong() -> bool:
-	if state != "playing":
+	if state != State.PLAYING:
 		return false
 	var pick := -1
 	for t in tokens:
@@ -1064,18 +1066,18 @@ func debug_pause() -> void:
 	_toggle_pause()
 
 func debug_wall() -> void:
-	if state != "playing":
+	if state != State.PLAYING:
 		return
 	body[0] = Vector2i(1, 0)
 	dir = Vector2i.UP
 	_tick()
 
 func debug_self_hit() -> bool:
-	if state != "playing":
+	if state != State.PLAYING:
 		return false
 	# 摆成 U 形，向下一步正好撞到自己的身体
 	body = [Vector2i(4, 3), Vector2i(3, 3), Vector2i(3, 4), Vector2i(4, 4)]
 	dir = Vector2i.DOWN
 	_tick()
-	return state == "dead"
+	return state == State.DEAD
 

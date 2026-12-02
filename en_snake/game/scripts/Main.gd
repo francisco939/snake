@@ -132,9 +132,7 @@ func _screen_matches_viewport() -> bool:
 	# canvas_items 下逻辑尺寸恒定，但窄屏断点随物理窗口变化，必须一并比较，否则窄屏永远不重建
 	var have_narrow = screen.get("narrow")
 	if have_narrow != null:
-		var probe := UI.window_probe(vs)
-		var expect_narrow: bool = probe.x < 980.0 or probe.x < probe.y
-		return bool(have_narrow) == expect_narrow
+		return bool(have_narrow) == UI.is_narrow(vs)
 	return true
 
 func _ensure_screen_size() -> void:
@@ -403,13 +401,11 @@ func _apply_stretch_base() -> void:
 	var w := DisplayServer.window_get_size()
 	if w.x <= 0 or w.y <= 0:
 		return
-	var want_narrow: bool = float(w.x) < 980.0 or float(w.x) < float(w.y)
+	var want_narrow := UI.is_narrow(Vector2(w))
 	var base := Vector2i(390, 844) if want_narrow else Vector2i(1440, 900)
 	if win.content_scale_size != base:
 		win.content_scale_size = base
 
 func narrow_width(vs: Vector2) -> bool:
-	# 必须与 GameScreen 的判定同源：canvas_items 下逻辑视口恒为基准尺寸，
-	# 只有物理窗口能反映真实窄屏（headless 时 window_probe 自动回落到 vs）
-	vs = UI.window_probe(vs)
-	return vs.x < 980.0 or vs.x < vs.y
+	# 与页面布局共用 UI.is_narrow：headless 时 window_probe 自动回落到 vs
+	return UI.is_narrow(vs)
