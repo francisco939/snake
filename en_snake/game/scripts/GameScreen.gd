@@ -979,10 +979,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			retry_requested.emit()
 
 # ------------------------------------------------------------------ test hooks
-func wrong() -> void:
-	debug_wrong()
-
+# 仅在自测入口（Main.test_mode）下生效；正式游戏里这些函数是空操作。
 func debug_skip_countdown() -> void:
+	if not test_mode:
+		return
 	if state == State.COUNTDOWN:
 		countdown = 0.0
 		state = State.PLAYING
@@ -990,7 +990,7 @@ func debug_skip_countdown() -> void:
 		_refresh_hud()
 
 func debug_eat_next() -> bool:
-	if eaten >= count or state != State.PLAYING:
+	if not test_mode or eaten >= count or state != State.PLAYING:
 		return false
 	var t: Dictionary = tokens[eaten]
 	if not bool(t.alive):
@@ -1045,7 +1045,7 @@ func _debug_path(from: Vector2i, to: Vector2i) -> Array:
 	return path
 
 func debug_wrong() -> bool:
-	if state != State.PLAYING:
+	if not test_mode or state != State.PLAYING:
 		return false
 	var pick := -1
 	for t in tokens:
@@ -1063,17 +1063,19 @@ func debug_wrong() -> bool:
 	return true
 
 func debug_pause() -> void:
+	if not test_mode:
+		return
 	_toggle_pause()
 
 func debug_wall() -> void:
-	if state != State.PLAYING:
+	if not test_mode or state != State.PLAYING:
 		return
 	body[0] = Vector2i(1, 0)
 	dir = Vector2i.UP
 	_tick()
 
 func debug_self_hit() -> bool:
-	if state != State.PLAYING:
+	if not test_mode or state != State.PLAYING:
 		return false
 	# 摆成 U 形，向下一步正好撞到自己的身体
 	body = [Vector2i(4, 3), Vector2i(3, 3), Vector2i(3, 4), Vector2i(4, 4)]
