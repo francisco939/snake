@@ -74,7 +74,51 @@ func _load_data() -> void:
 	if data.is_empty():
 		push_error("sentences.json 为空或格式错误")
 		return
+	for e in sentence_schema_errors(data):
+		push_error("sentences.json: " + e)
 	data.sort_custom(_sentence_before)
+
+# 句子库的结构契约：关卡加载、分级测试和语法树都默认这些字段存在且类型正确。
+# 语义校验（块顺序、难度曲线）由自测单独覆盖。
+static func sentence_schema_errors(rows: Array) -> Array[String]:
+	var errs: Array[String] = []
+	for i in rows.size():
+		var s = rows[i]
+		if typeof(s) != TYPE_DICTIONARY:
+			errs.append("sentences[%d] 不是对象" % i)
+			continue
+		for key in ["ls", "zh", "tag", "theme", "backbone"]:
+			if not _is_filled_text(s.get(key)):
+				errs.append("sentences[%d].%s 缺失或为空" % [i, key])
+		var lv = s.get("level")
+		if not _is_int_value(lv) or int(lv) < 1 or int(lv) > 3:
+			errs.append("sentences[%d].level 必须是 1-3 的整数" % i)
+		var cs = s.get("chunks")
+		if typeof(cs) != TYPE_ARRAY or (cs as Array).size() < 3 or (cs as Array).size() > 6:
+			errs.append("sentences[%d].chunks 必须是 3-6 个块的数组" % i)
+			continue
+		for j in cs.size():
+			var c = cs[j]
+			if typeof(c) != TYPE_DICTIONARY:
+				errs.append("sentences[%d].chunks[%d] 不是对象" % [i, j])
+				continue
+			for key in ["en", "zh", "role"]:
+				if not _is_filled_text(c.get(key)):
+					errs.append("sentences[%d].chunks[%d].%s 缺失或为空" % [i, j, key])
+			if not UI.ROLE_COLORS.has(str(c.get("role", ""))):
+				errs.append("sentences[%d].chunks[%d].role 未知：%s" % [i, j, str(c.get("role", ""))])
+			var a = c.get("attach")
+			if not _is_int_value(a) or int(a) < -1 or int(a) >= j:
+				errs.append("sentences[%d].chunks[%d].attach 必须指向更早的块" % [i, j])
+	return errs
+
+static func _is_filled_text(v) -> bool:
+	return typeof(v) == TYPE_STRING and str(v).strip_edges() != ""
+
+static func _is_int_value(v) -> bool:
+	if typeof(v) == TYPE_INT:
+		return true
+	return typeof(v) == TYPE_FLOAT and float(v) == floorf(float(v))
 
 func _sentence_before(a: Dictionary, b: Dictionary) -> bool:
 	var la := int(a.get("level", 2))

@@ -450,6 +450,8 @@ func _test_progress(vs: Vector2) -> void:
 	await _shot("9_menu_progress.png")
 
 func _test_data(vs: Vector2) -> void:
+	var schema_errors := sentence_schema_errors(data)
+	_check(schema_errors.is_empty(), "data: JSON schema valid (%d errors)" % schema_errors.size())
 	var meta_ok := true
 	var order_ok := true
 	var attach_ok := true
