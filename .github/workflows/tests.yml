@@ -22,10 +22,10 @@ jobs:
         run: godot --headless --path en_snake/game --import
 
       - name: Run tests (desktop 1440x900)
-        run: xvfb-run -a godot --path en_snake/game -- --test --size=1440x900
+        run: xvfb-run -a godot --path en_snake/game res://test_main.tscn -- --test --size=1440x900
 
       - name: Run tests (mobile 390x844)
-        run: xvfb-run -a godot --path en_snake/game -- --test --size=390x844
+        run: xvfb-run -a godot --path en_snake/game res://test_main.tscn -- --test --size=390x844
 
       - name: Upload test screenshots
         if: always()

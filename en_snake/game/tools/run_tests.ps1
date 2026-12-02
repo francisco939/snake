@@ -27,7 +27,7 @@ foreach ($size in $Sizes) {
 	$outLog = Join-Path $logDir "test_$size.out.log"
 	$errLog = Join-Path $logDir "test_$size.err.log"
 	$proc = Start-Process -FilePath $Godot `
-		-ArgumentList @("--path", $gameDir, "--", "--test", "--size=$size") `
+		-ArgumentList @("--path", $gameDir, "res://test_main.tscn", "--", "--test", "--size=$size") `
 		-NoNewWindow -Wait -PassThru `
 		-RedirectStandardOutput $outLog -RedirectStandardError $errLog
 	$code = $proc.ExitCode

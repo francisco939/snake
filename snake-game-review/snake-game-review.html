@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>长句组块贪吃蛇 · 完整度与可玩性评价报告 v2</title>
+<title>长句组块贪吃蛇 · 完整度与可玩性评价报告 v2.1</title>
 <style>
 @font-face { font-family: 'Outfit'; src: url('./_shared/fonts/Outfit-Regular.ttf'); font-weight: 400; }
 @font-face { font-family: 'Outfit'; src: url('./_shared/fonts/Outfit-Bold.ttf'); font-weight: 700; }
@@ -182,13 +182,13 @@ sup a:hover { text-decoration: underline; }
 
 <!-- ============================ header ============================ -->
 <header class="masthead">
-  <div class="masthead-kicker">Project Review · Snake × English Chunks · v2</div>
+  <div class="masthead-kicker">Project Review · Snake × English Chunks · v2.1</div>
   <h1>《长句组块贪吃蛇》<br><span class="thin">完整度与可玩性评价报告</span></h1>
   <div class="masthead-meta">
-    <span>版本 <b>v2.0 迭代后</b></span>
+    <span>版本 <b>v2.1 迭代后</b></span>
     <span>引擎 <b>Godot 4.7.2</b></span>
     <span>平台 <b>Windows / 双分辨率自适应</b></span>
-    <span>日期 <b>2026-12-01</b></span>
+    <span>日期 <b>2026-12-02</b></span>
   </div>
 </header>
 
@@ -197,17 +197,17 @@ sup a:hover { text-decoration: underline; }
   <h2>一、结论速览</h2>
   <div class="verdict">
     总体评价：一个 <mark class="key">核心闭环完整、学习路径清晰、工程化程度已接近可维护产品</mark> 的教育类小游戏。
-    v1.0 报告提出的 <mark class="key">4 个 P1 + 6 个 P2 问题已全部解决或转化为明确后续事项</mark>：内容扩至 55 句、设置页与难度递进上线、错块重练形成学习闭环、首玩引导与提示三档补齐、音频与语法树交互落地，并新增本地 CI 与截图基线视觉回归。<br>
-    综合评分 <span class="score">8.4 / 10</span> —— 双端自动化断言 <mark class="key">1368 项全绿</mark>、视觉回归 <mark class="key">44/44 零差异</mark>。与产品化的主要差距：蛋糕蛇美术资产尚未接入游戏、内容生产未自动化、无云端 CI。
+    v1.0 报告提出的 <mark class="key">4 个 P1 + 6 个 P2 问题已全部解决或转化为明确后续事项</mark>：内容扩至 55 句、设置页与难度递进上线、错块重练形成学习闭环、首玩引导与提示三档补齐、音频与语法树交互落地，并新增本地测试脚本、截图基线视觉回归与 GitHub Actions 流水线。<br>
+    综合评分 <span class="score">8.4 / 10</span> —— 双端自动化断言 <mark class="key">1438 项全绿</mark>、视觉回归 <mark class="key">50/50 零差异</mark>。与产品化的主要差距：内容生产未自动化、无成就与统计、云端 CI 稳定性待验证。
   </div>
 
   <div class="metric-grid">
     <div class="metric"><div class="v">55</div><div class="k">内置句子关卡（难度/主题分组）</div></div>
     <div class="metric"><div class="v">2</div><div class="k">游戏模式：练习 / 挑战（难度递进）</div></div>
-    <div class="metric"><div class="v mint">1368</div><div class="k">自动化断言（647 桌面 + 721 手机，全绿）</div></div>
-    <div class="metric"><div class="v mint">5.5k</div><div class="k">GDScript 代码行（10 个脚本）</div></div>
-    <div class="metric"><div class="v">5</div><div class="k">屏幕流程：菜单 / 准备 / 游戏 / 语法树 / 设置</div></div>
-    <div class="metric"><div class="v">44</div><div class="k">视觉回归截图基线（双分辨率）</div></div>
+    <div class="metric"><div class="v mint">1438</div><div class="k">自动化断言（685 桌面 + 753 手机，全绿）</div></div>
+    <div class="metric"><div class="v mint">5.9k</div><div class="k">GDScript 代码行（12 个脚本）</div></div>
+    <div class="metric"><div class="v">6</div><div class="k">屏幕流程：菜单 / 分级 / 准备 / 游戏 / 语法树 / 设置</div></div>
+    <div class="metric"><div class="v">50</div><div class="k">视觉回归截图基线（双分辨率）</div></div>
   </div>
 </section>
 
@@ -236,9 +236,9 @@ flowchart LR
   </figure>
 
   <h3>2.2 工程化与测试：超出原型水准</h3>
-  <p>命令行驱动的自动化测试（<span style="font-family:'DMMono',monospace">--test --size=…</span>）覆盖 <mark class="key">55 句 × 双分辨率</mark> 的布局检查（贴纸/蛋糕尺寸、棋盘内、互不重叠）、输入规则、暂停冻结、死亡与扣命、三星阈值、提示档位、难度提速、进度合并、设置持久化、真实窗口 resize 重建等，共 <mark class="key">1368 项断言全绿</mark>。新增本地一键测试脚本（run_tests.ps1）与截图基线视觉回归（System.Drawing 容差比对，44 张基线全部零差异）。</p>
+  <p>命令行驱动的自动化测试（<span style="font-family:'DMMono',monospace">--test --size=…</span>）覆盖 <mark class="key">55 句 × 双分辨率</mark> 的布局检查（贴纸/蛋糕尺寸、棋盘内、互不重叠）、输入规则、暂停冻结、死亡与扣命、三星阈值、提示档位、难度提速、进度合并、设置持久化、真实窗口 resize 重建等，共 <mark class="key">1438 项断言全绿</mark>。新增本地一键测试脚本（run_tests.ps1）与截图基线视觉回归（System.Drawing 容差比对，50 张基线全部零差异）；测试入口已独立为 test_main.tscn，与生产 Main.gd 解耦。</p>
   <div class="callout">
-    测试密度与基线管理已达到「可维护项目」水准。目录当前不是 git 仓库、无 GitHub remote，因此云端 CI 流水线（GitHub Actions）尚未建立，见 <strong>第四章 R3</strong>。
+    测试密度与基线管理已达到「可维护项目」水准。GitHub Actions 已配置双分辨率测试流水线；首次运行与稳定性待验证，视觉回归比对仍依赖 Windows 本地脚本，见 <strong>第四章 R3</strong>。
   </div>
 
   <h3>2.3 双端适配：达标并加固</h3>
@@ -267,19 +267,6 @@ flowchart LR
     <figcaption>图 5 · 设置页：音量 / 蛇速 / 减少动效，持久化</figcaption>
   </figure>
 
-  <h3>2.5 美术资产：蛋糕蛇建模完成，待接入</h3>
-  <p>基于用户提供的参考图，用 Blender（程序化 Python + Cycles）完成了蛋糕风格贪吃蛇建模：<mark class="key">连续蛋糕卷版</mark>（抹茶分层蛋糕环 + 奶油螺旋 + 水果 + 奶油蛇头）与 <mark class="key">方块无线链接版</mark>（14 个独立圆角蛋糕方块沿路径排布、无连接条、尾部渐缩）。两版共用同一头部，均已导出 1100px 主图与透明头部/顶视图，模型为独立 .blend 文件，不影响旧杯子蛋糕资产。</p>
-  <div class="figure-row">
-    <figure class="diagram">
-      <img src="assets/cake_snake_hero.png" alt="连续蛋糕蛇">
-      <figcaption>图 6 · 连续蛋糕卷版主图（cake_snake.blend）</figcaption>
-    </figure>
-    <figure class="diagram">
-      <img src="assets/cake_snake_blocks_hero.png" alt="方块蛋糕蛇">
-      <figcaption>图 7 · 方块无线链接版主图（cake_snake_blocks.blend）</figcaption>
-    </figure>
-  </div>
-  <p class="dim">说明：方块版对应「躯干部方块无线链接」方案，每块对应一个棋盘格更直观；连续版更贴近参考图的蛋糕卷质感。接入哪版待选型后接入 Godot。</p>
 </section>
 
 <!-- ============================ 3. 可玩性 ============================ -->
@@ -287,7 +274,7 @@ flowchart LR
   <h2>三、可玩性评价</h2>
 
   <div class="chart-figure">
-    <figcaption>图 8 · 可玩性八维评分（10 分制，v1.0 → v2.0 对比）</figcaption>
+    <figcaption>图 6 · 可玩性八维评分（10 分制，v1.0 → v2.0 对比）</figcaption>
     <div class="chart-box"><div id="chart-radar" style="width:100%;min-height:440px"></div></div>
   </div>
 
@@ -321,7 +308,7 @@ flowchart LR
         <tr><td><span class="badge done">P2-1</span></td><td>无新手引导</td><td>首玩三步引导浮层</td></tr>
         <tr><td><span class="badge done">P2-2</span></td><td>音频表现单薄</td><td>程序化循环 BGM + 四类音效，音量/静音联动</td></tr>
         <tr><td><span class="badge done">P2-3</span></td><td>语法树不可交互</td><td>节点点击/方向键选中，句条联动高亮，窄屏滚动定位</td></tr>
-        <tr><td><span class="badge done">P2-4</span></td><td>无 CI 与视觉回归</td><td>本地一键测试 + 截图基线容差比对（44/44 零差异）</td></tr>
+        <tr><td><span class="badge done">P2-4</span></td><td>无 CI 与视觉回归</td><td>本地一键测试 + 截图基线容差比对（50/50 零差异）</td></tr>
         <tr><td><span class="badge p2">P2-5</span></td><td>跨断点 resize 蛇身回起点</td><td>保留为设计取舍（得分/进度均保留）</td></tr>
         <tr><td><span class="badge done">P2-6</span></td><td>手机长词块贴纸可能截断</td><td>自动缩字号 + 双行策略，棋盘/准备页/提示区均覆盖</td></tr>
       </tbody>
@@ -334,19 +321,14 @@ flowchart LR
       <thead><tr><th style="width:56px">级别</th><th>事项</th><th style="width:38%">影响与证据</th></tr></thead>
       <tbody>
         <tr>
-          <td><span class="badge p1">R1</span></td>
-          <td>蛋糕蛇美术资产未接入游戏</td>
-          <td>连续版与方块版模型/渲染图已完成，当前游戏仍用程序绘制蛇头与纸杯蛋糕；接入需先在两版间选型</td>
-        </tr>
-        <tr>
           <td><span class="badge p2">R2</span></td>
           <td>程序化 BGM 待试听调音</td>
           <td>BGM 默认比设置音量低 9dB、按钮音低 2dB；合成音色需要人耳确认</td>
         </tr>
         <tr>
           <td><span class="badge p2">R3</span></td>
-          <td>无云端 CI</td>
-          <td>目录非 git 仓库、无 GitHub remote；本地脚本已就绪，建仓库后可平移为 Actions 流水线</td>
+          <td>云端 CI 待验证</td>
+          <td>GitHub Actions 已配置双分辨率测试；首次运行与稳定性待确认，视觉回归仍为 Windows 本地脚本</td>
         </tr>
         <tr>
           <td><span class="badge p2">R4</span></td>
@@ -362,9 +344,6 @@ flowchart LR
     </table>
   </div>
 
-  <div class="callout warn">
-    需要说明：R1 的接入决策影响后续皮肤管线设计（连续版适合整体贴图、方块版适合逐格映射）；建议先定选型再动工。
-  </div>
 </section>
 
 <!-- ============================ 5. 优化方向 ============================ -->
@@ -377,7 +356,6 @@ flowchart LR
       <div class="tag">Short Term</div>
       <h4>短期 · 收尾与接入</h4>
       <ul>
-        <li><strong>蛋糕蛇接入</strong>：先选型（连续 / 方块），再以贴图或精灵序列接入棋盘蛇身（R1）</li>
         <li><strong>音频试听</strong>：BGM 与各音效音量/音色微调（R2）</li>
         <li><strong>句库扩到 100</strong>：沿用现有 JSON 规范手工补充（R5 前的过渡）</li>
       </ul>
@@ -386,7 +364,7 @@ flowchart LR
       <div class="tag">Mid Term</div>
       <h4>中期 · 体系化</h4>
       <ul>
-        <li><strong>Git 仓库 + GitHub CI</strong>：双分辨率测试与视觉回归进流水线（R3）</li>
+        <li><strong>视觉回归进 CI</strong>：把 Windows 截图比对迁到 Linux 流水线（R3）</li>
         <li><strong>成就与统计页</strong>：最佳连击、累计词块、每句最佳（R4）</li>
         <li><strong>主题关卡包</strong>：按语法点分包，与星级解锁联动</li>
       </ul>
@@ -407,10 +385,10 @@ flowchart LR
     <table>
       <thead><tr><th style="width:64px">顺序</th><th>事项</th><th>理由</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><td>蛋糕蛇选型与接入</td><td>视觉识别的最大单点提升；模型已就绪，只差决策</td></tr>
-        <tr><td class="num">2</td><td>音频试听调音</td><td>半小时级投入，直接决定沉浸感</td></tr>
-        <tr><td class="num">3</td><td>Git 仓库 + 云端 CI</td><td>本地脚本已就绪，平移成本低，长期收益高</td></tr>
-        <tr><td class="num">4</td><td>成就与统计</td><td>补重玩动力的最后一块拼图</td></tr>
+        <tr><td class="num">1</td><td>音频试听调音</td><td>半小时级投入，直接决定沉浸感</td></tr>
+        <tr><td class="num">2</td><td>验证 GitHub Actions 流水线</td><td>双分辨率测试已接入，首跑与稳定性需确认</td></tr>
+        <tr><td class="num">3</td><td>成就与统计</td><td>补重玩动力的最后一块拼图</td></tr>
+        <tr><td class="num">4</td><td>句库扩到 100</td><td>内容量决定重玩上限，沿用现有 JSON 规范</td></tr>
       </tbody>
     </table>
   </div>
@@ -421,20 +399,16 @@ flowchart LR
     <h2>Sources</h2>
     <ol>
       <li id="cite-1">
-        <span class="src-title">《长句组块贪吃蛇》项目源码与数据，d:\code\snake\en_snake\game（Godot 4.7.2，10 个 GDScript 共 5466 行；55 句数据）。</span>
-        <span class="src-url">本地项目 · 2026-12-01 实机走查</span>
+        <span class="src-title">《长句组块贪吃蛇》项目源码与数据，d:\code\snake\en_snake\game（Godot 4.7.2，12 个 GDScript 共 5855 行；55 句数据）。</span>
+        <span class="src-url">本地项目 · 2026-12-02 实机走查</span>
       </li>
       <li id="cite-2">
-        <span class="src-title">自动化测试日志：桌面 1440×900 共 647 项断言全通过，手机 390×844 共 721 项断言全通过（game_shots/*/test_log.txt）。</span>
-        <span class="src-url">本地项目 · 2026-12-01 运行</span>
+        <span class="src-title">自动化测试日志：桌面 1440×900 共 685 项断言全通过，手机 390×844 共 753 项断言全通过（game_shots/*/test_log.txt）。</span>
+        <span class="src-url">本地项目 · 2026-12-02 运行</span>
       </li>
       <li id="cite-3">
-        <span class="src-title">视觉回归基线与比对：en_snake/visual_baseline 共 44 张（21 + 23），System.Drawing 容差比对 44/44 零差异（game_shots/visual_diff_report.txt）。</span>
-        <span class="src-url">本地项目 · 2026-12-01 运行</span>
-      </li>
-      <li id="cite-4">
-        <span class="src-title">蛋糕蛇建模与渲染：cake_snake.blend（连续版）与 cake_snake_blocks.blend（方块版），由 en_snake/blender/build_cake_snake.py 程序化生成，Blender 5.2.5 + Cycles。</span>
-        <span class="src-url">本地项目 · 2026-12-01 生成</span>
+        <span class="src-title">视觉回归基线与比对：en_snake/visual_baseline 共 50 张（25 + 25），System.Drawing 容差比对 50/50 零差异（game_shots/visual_diff_report.txt）。</span>
+        <span class="src-url">本地项目 · 2026-12-02 运行</span>
       </li>
     </ol>
   </div>
